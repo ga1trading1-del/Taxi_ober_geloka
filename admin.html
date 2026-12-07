@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>لوحة الإدارة - تكسي أوبر جيلوكا</title>
+    <style>
+        :root {
+            --primary: #f59e0b;
+            --primary-dark: #d97706;
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+        body {
+            margin: 0; padding: 16px; background: var(--bg); color: var(--text);
+            padding-bottom: 80px;
+        }
+        .header {
+            display: flex; align-items: center; justify-content: space-between;
+            background: var(--card); padding: 14px 16px; border-radius: 16px;
+            margin-bottom: 16px; border: 1px solid #334155;
+        }
+        .header h1 { margin: 0; font-size: 18px; color: var(--primary); }
+        .card {
+            background: var(--card); border-radius: 16px; padding: 16px;
+            margin-bottom: 16px; border: 1px solid #334155;
+        }
+        .card h3 { margin: 0 0 12px 0; font-size: 16px; color: var(--primary); }
+        label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+        input, select {
+            width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #334155;
+            background: #0f172a; color: var(--text); font-size: 14px; margin-bottom: 12px;
+        }
+        button {
+            width: 100%; padding: 12px; border: none; border-radius: 10px;
+            font-size: 14px; font-weight: bold; cursor: pointer; transition: 0.2s;
+        }
+        .btn-primary { background: var(--primary); color: #000; }
+        .btn-success { background: var(--success); color: #fff; }
+        .btn-danger { background: var(--danger); color: #fff; }
+        .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center;
+            margin-bottom: 16px;
+        }
+        .stat-box {
+            background: var(--card); padding: 12px; border-radius: 14px; border: 1px solid #334155;
+        }
+        .stat-box .val { font-size: 18px; font-weight: bold; color: var(--primary); }
+        .stat-box .lbl { font-size: 11px; color: var(--muted); margin-top: 4px; }
+        .driver-card {
+            background: #0f172a; border: 1px solid #334155; border-radius: 14px;
+            padding: 14px; margin-bottom: 12px;
+        }
+        .driver-top {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+        }
+        .badge {
+            padding: 3px 9px; border-radius: 12px; font-size: 11px; font-weight: bold;
+        }
+        .badge-active { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+        .badge-inactive { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+        .driver-meta { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .bonus-row { display: flex; gap: 6px; margin-bottom: 8px; }
+        .bonus-row input { margin-bottom: 0; flex: 1; padding: 9px; }
+        .bonus-row button { width: auto; padding: 0 14px; }
+        .tabs {
+            position: fixed; bottom: 0; left: 0; right: 0; background: var(--card);
+            display: flex; border-top: 1px solid #334155; z-index: 100;
+        }
+        .tab-btn {
+            flex: 1; padding: 14px; background: none; color: var(--muted);
+            border-radius: 0; font-size: 14px;
+        }
+        .tab-btn.active { color: var(--primary); border-top: 2px solid var(--primary); }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div>
+        <h1>🛡️ لوحة الإدارة المركزية</h1>
+        <small style="color: var(--muted);">تكسي أوبر جيلوكا</small>
+    </div>
+    <button id="logoutBtn" class="btn-danger hidden" style="width: auto; padding: 6px 12px; font-size: 12px;" onclick="logoutAdmin()">خروج</button>
+</div>
+
+<!-- شاشة تسجيل دخول الإدارة -->
+<div id="loginSection" class="card">
+    <h3>🔐 دخول المدير</h3>
+    <label>كلمة مرور الإدارة</label>
+    <input type="password" id="adminPassInput" placeholder="أدخل كلمة المرور...">
+    <button class="btn-primary" onclick="loginAdmin()">دخول إلى لوحة التحكم</button>
+</div>
+
+<!-- محتوى لوحة الإدارة -->
+<div id="adminDashboard" class="hidden">
+
+    <!-- إحصائيات عامة سريعة -->
+    <div class="stats-grid">
+        <div class="stat-box">
+            <div class="val" id="totalDriversCount">0</div>
+            <div class="lbl">إجمالي الكباتن</div>
+        </div>
+        <div class="stat-box">
+            <div class="val" id="activeDriversCount">0</div>
+            <div class="lbl">الكباتن النشطون</div>
+        </div>
+        <div class="stat-box">
+            <div class="val" id="weeklyTripsCount">0</div>
+            <div class="lbl">رحلات الأسبوع</div>
+        </div>
+    </div>
+
+    <!-- تبويب 1: إدارة الكباتن -->
+    <div id="tabDrivers">
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h3 style="margin: 0;">🚖 قائمة الكباتن والمحافظ</h3>
+                <button class="btn-outline" style="width: auto; padding: 6px 12px; font-size: 12px;" onclick="loadDashboardData()">تحديث</button>
+            </div>
+            <input type="text" id="searchDriverInput" placeholder="🔍 ابحث بالاسم أو رقم الهاتف أو ID..." oninput="renderDriversList()">
+            <div id="driversListContainer"></div>
+        </div>
+    </div>
+
+    <!-- تبويب 2: إضافة المطاعم والمتاجر -->
+    <div id="tabStores" class="hidden">
+        <div class="card">
+            <h3>🍔 إضافة مطعم أو متجر جديد</h3>
+            <label>اسم المطعم / المتجر</label>
+            <input type="text" id="storeName" placeholder="مثال: مطعم ومشويات الموصل">
+
+            <label>التصنيف</label>
+            <select id="storeCategory">
+                <option value="restaurant">مطعم / وجبات سريعة</option>
+                <option value="store">متجر / أسواق / صيدلية</option>
+            </select>
+
+            <label>المحافظة</label>
+            <select id="storeGov">
+                <option value="نينوى">نينوى (الموصل)</option>
+                <option value="بغداد">بغداد</option>
+                <option value="أربيل">أربيل</option>
+                <option value="البصرة">البصرة</option>
+                <option value="الأنبار">الأنبار</option>
+                <option value="كركوك">كركوك</option>
+                <option value="القاهرة">القاهرة</option>
+            </select>
+
+            <label>رقم هاتف المتجر</label>
+            <input type="tel" id="storePhone" placeholder="07700000000">
+
+            <label>رابط الشعار (اختياري)</label>
+            <input type="url" id="storeLogo" placeholder="https://...">
+
+            <div class="row-2">
+                <div>
+                    <label>خط العرض (Lat)</label>
+                    <input type="number" step="any" id="storeLat" value="36.3489">
+                </div>
+                <div>
+                    <label>خط الطول (Lng)</label>
+                    <input type="number" step="any" id="storeLng" value="43.1577">
+                </div>
+            </div>
+
+            <button class="btn-success" onclick="addRestaurant()">➕ حفظ ونشر في التطبيق</button>
+        </div>
+    </div>
+
+    <!-- شريط التنقل السفلي -->
+    <div class="tabs">
+        <button class="tab-btn active" id="navAdminDrivers" onclick="switchAdminTab('drivers')">🚖 الكباتن والمحافظ</button>
+        <button class="tab-btn" id="navAdminStores" onclick="switchAdminTab('stores')">🛍️ إضافة مطعم/متجر</button>
+    </div>
+</div>
+
+<script>
+    const API_BASE = "https://jalal1.pythonanywhere.com";
+
+    let adminPassword = sessionStorage.getItem("giloka_admin_pass") || "";
+    let allDrivers = [];
+    let weeklyStats = {};
+    let monthlyStats = {};
+
+    window.onload = () => {
+        if (adminPassword) {
+            loadDashboardData();
+        }
+    };
+
+    async function loginAdmin() {
+        const pass = document.getElementById("adminPassInput").value.trim();
+        if (!pass) return alert("يرجى إدخال كلمة المرور");
+        adminPassword = pass;
+        await loadDashboardData(true);
+    }
+
+    async function loadDashboardData(isLoginAttempt = false) {
+        try {
+            const res = await fetch(`${API_BASE}/api/admin/dashboard`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ password: adminPassword })
+            });
+
+            if (res.status === 403) {
+                sessionStorage.removeItem("giloka_admin_pass");
+                if (isLoginAttempt) alert("كلمة المرور غير صحيحة!");
+                return;
+            }
+
+            const data = await res.json();
+            if (data.status === "success") {
+                sessionStorage.setItem("giloka_admin_pass", adminPassword);
+                document.getElementById("loginSection").classList.add("hidden");
+                document.getElementById("adminDashboard").classList.remove("hidden");
+                document.getElementById("logoutBtn").classList.remove("hidden");
+
+                allDrivers = data.drivers || [];
+                weeklyStats = data.weekly_stats || {};
+                monthlyStats = data.monthly_stats || {};
+
+                updateSummaryCards();
+                renderDriversList();
+            }
+        } catch (e) {
+            alert("تعذر الاتصال بالسيرفر.");
+        }
+    }
+
+    function updateSummaryCards() {
+        document.getElementById("totalDriversCount").innerText = allDrivers.length;
+        document.getElementById("activeDriversCount").innerText = allDrivers.filter(d => d.is_active === 1).length;
+
+        let totalWeekly = 0;
+        Object.values(weeklyStats).forEach(s => { totalWeekly += (s.trips || 0); });
+        document.getElementById("weeklyTripsCount").innerText = totalWeekly;
+    }
+
+    function renderDriversList() {
+        const q = document.getElementById("searchDriverInput").value.trim().toLowerCase();
+        const container = document.getElementById("driversListContainer");
+
+        const filtered = allDrivers.filter(d =>
+            (d.name || "").toLowerCase().includes(q) ||
+            (d.phone || "").includes(q) ||
+            (d.traccar_id || "").toLowerCase().includes(q)
+        );
+
+        if (filtered.length === 0) {
+            container.innerHTML = `<p style="text-align:center; color:var(--muted); font-size:13px;">لا يوجد كباتن مطابقون للبحث.</p>`;
+            return;
+        }
+
+        container.innerHTML = filtered.map(d => {
+            const wTrips = weeklyStats[d.traccar_id]?.trips || 0;
+            const mTrips = monthlyStats[d.traccar_id]?.trips || 0;
+            const isAct = d.is_active === 1;
+
+            return `
+                <div class="driver-card">
+                    <div class="driver-top">
+                        <strong>🚖 ${d.name} (ID: ${d.traccar_id})</strong>
+                        <span class="badge ${isAct ? 'badge-active' : 'badge-inactive'}">${isAct ? 'نشط' : 'موقوف'}</span>
+                    </div>
+                    <div class="driver-meta">
+                        📞 الهاتف: <a href="tel:${d.phone}" style="color:var(--primary);">${d.phone}</a> | 📍 ${d.governorate}<br>
+                        💰 الرصيد: <strong style="color:${d.balance < 0 ? 'var(--danger)' : 'var(--success)'};">${d.balance} ${d.currency}</strong> | ⭐ التقييم: ${d.rating}<br>
+                        📊 الرحلات: الكلي (${d.completed_trips}) | الأسبوع (${wTrips}) | الشهر (${mTrips})
+                    </div>
+                    <div class="bonus-row">
+                        <input type="number" id="bonusAmount_${d.traccar_id}" placeholder="مبلغ شحن / مكافأة...">
+                        <button class="btn-success" onclick="addDriverBonus('${d.traccar_id}')">+ شحن</button>
+                    </div>
+                    <button class="${isAct ? 'btn-danger' : 'btn-primary'}" style="padding: 9px; font-size: 13px;" onclick="toggleDriverStatus('${d.traccar_id}')">
+                        ${isAct ? '⛔ إيقاف حساب الكابتن' : '✅ إعادة تفعيل الحساب'}
+                    </button>
+                </div>
+            `;
+        }).join("");
+    }
+
+    async function addDriverBonus(tid) {
+        const input = document.getElementById(`bonusAmount_${tid}`);
+        const amount = Number(input.value);
+        if (!amount) return alert("أدخل مبلغاً صحيحاً");
+
+        const res = await fetch(`${API_BASE}/api/admin/action`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                password: adminPassword,
+                action: "add_bonus",
+                traccar_id: tid,
+                amount: amount,
+                note: "شحن / مكافأة من الإدارة"
+            })
+        });
+        const data = await res.json();
+        if (data.status === "success") {
+            input.value = "";
+            alert("تم تحديث رصيد الكابتن بنجاح!");
+            loadDashboardData();
+        }
+    }
+
+    async function toggleDriverStatus(tid) {
+        if (!confirm("هل أنت متأكد من تغيير حالة حساب الكابتن؟")) return;
+        const res = await fetch(`${API_BASE}/api/admin/action`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                password: adminPassword,
+                action: "toggle_driver",
+                traccar_id: tid
+            })
+        });
+        const data = await res.json();
+        if (data.status === "success") {
+            loadDashboardData();
+        }
+    }
+
+    async function addRestaurant() {
+        const name = document.getElementById("storeName").value.trim();
+        if (!name) return alert("يرجى إدخال اسم المطعم أو المتجر");
+
+        const payload = {
+            password: adminPassword,
+            action: "add_restaurant",
+            name: name,
+            category: document.getElementById("storeCategory").value,
+            governorate: document.getElementById("storeGov").value,
+            phone: document.getElementById("storePhone").value.trim(),
+            logo_url: document.getElementById("storeLogo").value.trim(),
+            lat: Number(document.getElementById("storeLat").value) || 36.3489,
+            lng: Number(document.getElementById("storeLng").value) || 43.1577
+        };
+
+        const res = await fetch(`${API_BASE}/api/admin/action`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.status === "success") {
+            alert("تمت إضافة المتجر بنجاح وسيظهر للزبائن فوراً!");
+            document.getElementById("storeName").value = "";
+            document.getElementById("storePhone").value = "";
+            document.getElementById("storeLogo").value = "";
+        }
+    }
+
+    function switchAdminTab(tab) {
+        document.getElementById("tabDrivers").classList.toggle("hidden", tab !== "drivers");
+        document.getElementById("tabStores").classList.toggle("hidden", tab !== "stores");
+        document.getElementById("navAdminDrivers").classList.toggle("active", tab === "drivers");
+        document.getElementById("navAdminStores").classList.toggle("active", tab === "stores");
+    }
+
+    function logoutAdmin() {
+        sessionStorage.removeItem("giloka_admin_pass");
+        location.reload();
+    }
+</script>
+</body>
+</html>
