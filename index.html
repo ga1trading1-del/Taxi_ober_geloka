@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
     <title>تكسي أوبر جيلوكا</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
@@ -20,8 +22,40 @@
         * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
         body {
             margin: 0; padding: 0; background: var(--bg); color: var(--text);
-            overflow-x: hidden; padding-bottom: 68px;
+            overflow-x: hidden;
         }
+
+        /* ================= شاشة التسجيل عند أول دخول ================= */
+        .onboarding-screen {
+            min-height: 100vh;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 24px;
+        }
+        .onboarding-box {
+            max-width: 400px;
+            width: 100%;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .logo-circle {
+            width: 82px; height: 82px;
+            background: #fffbeb;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 16px auto;
+        }
+        .onboarding-box h2 { margin: 0 0 8px 0; font-size: 22px; font-weight: 800; color: var(--text); }
+        .onboarding-box p { margin: 0 0 24px 0; font-size: 14px; color: var(--muted); }
+        .input-group { text-align: right; margin-bottom: 14px; }
+        .input-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+
+        /* ================= الواجهة الرئيسية ================= */
+        #mainAppScreen { padding-bottom: 68px; }
         .top-bar {
             position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
             background: #ffffff; padding: 12px 16px;
@@ -52,23 +86,23 @@
         }
         .v-btn {
             background: #f8fafc; border: 2px solid var(--border); color: var(--text);
-            padding: 10px 8px; border-radius: 12px; text-align: center; cursor: pointer;
+            padding: 11px 8px; border-radius: 12px; text-align: center; cursor: pointer;
             font-size: 14px; font-weight: 600; transition: 0.15s;
         }
         .v-btn.active {
             border-color: var(--primary); background: #fffbeb; color: #b45309; font-weight: 800;
         }
         input {
-            width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid #cbd5e1;
-            background: #ffffff; color: var(--text); font-size: 14px; margin-bottom: 10px;
+            width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid #cbd5e1;
+            background: #ffffff; color: var(--text); font-size: 15px; margin-bottom: 10px;
             outline: none;
         }
-        input:focus { border-color: var(--primary); }
+        input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15); }
         .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .search-box { display: flex; gap: 6px; margin-bottom: 6px; position: relative; }
-        .search-box input { margin-bottom: 0; flex: 1; }
+        .search-box { display: flex; gap: 6px; margin-bottom: 8px; }
+        .search-box input { margin-bottom: 0; flex: 1; font-size: 14px; padding: 11px; }
         .search-btn {
-            background: var(--text); color: #fff; border: none; border-radius: 10px;
+            background: var(--text); color: #fff; border: none; border-radius: 12px;
             padding: 0 14px; font-size: 13px; font-weight: bold; cursor: pointer; white-space: nowrap;
         }
         .search-results {
@@ -81,7 +115,6 @@
             cursor: pointer; color: var(--text);
         }
         .search-item:last-child { border-bottom: none; }
-        .search-item:active { background: #fffbeb; }
         button.main-btn {
             width: 100%; padding: 14px; border: none; border-radius: 12px;
             background: var(--primary); color: #000; font-size: 15px; font-weight: 800;
@@ -122,117 +155,141 @@
 </head>
 <body>
 
-<div class="top-bar">
-    <h1>🚖 تكسي أوبر جيلوكا</h1>
-    <button id="editProfileBtn" class="edit-profile-btn hidden" onclick="toggleCustomerInfo(true)">✏️ بياناتي</button>
-</div>
+<!-- ========================================================= -->
+<!-- الواجهة الأولى: شاشة التسجيل (الاسم ورقم الهاتف فقط)       -->
+<!-- ========================================================= -->
+<div id="onboardingScreen" class="onboarding-screen hidden">
+    <div class="onboarding-box">
+        <div class="logo-circle">🚖</div>
+        <h2>أهلاً بك في تكسي جيلوكا</h2>
+        <p>أدخل اسمك ورقم هاتفك للمتابعة وطلب رحلتك</p>
 
-<!-- تبويب 1: طلب رحلة والخريطة -->
-<div id="tabRide">
-    <div id="map"></div>
-    <div class="map-hint" id="mapInstruction">📍 اسحب الدبوس الأخضر للانطلاق والأحمر للوجهة، أو ابحث بالاسم</div>
-
-    <div class="panel">
-        <!-- نموذج إنشاء طلب جديد -->
-        <div id="bookingForm" class="card">
-            <div class="vehicle-selector">
-                <div class="v-btn active" onclick="selectVehicle('taxi', this)">🚕 تاكسي</div>
-                <div class="v-btn" onclick="selectVehicle('bike', this)">🏍️ دراجة توصيل</div>
-            </div>
-
-            <div class="row-2" style="margin-bottom: 10px;">
-                <button type="button" onclick="setMode('pickup')" style="padding:8px; border-radius:8px; border:1px solid var(--success); background:#ecfdf5; color:#047857; font-size:12px; font-weight:bold; cursor:pointer;">📍 تحديد الانطلاق</button>
-                <button type="button" onclick="setMode('dropoff')" style="padding:8px; border-radius:8px; border:1px solid var(--danger); background:#fef2f2; color:#b91c1c; font-size:12px; font-weight:bold; cursor:pointer;">🏁 تحديد الوجهة</button>
-            </div>
-
-            <!-- حقل الوجهة مع البحث الذكي -->
-            <div class="search-box">
-                <input type="text" id="dropoffAddress" placeholder="اكتب اسم الوجهة (مثال: مول الحارث)..." onkeyup="if(event.key==='Enter') searchPlace()">
-                <button type="button" class="search-btn" onclick="searchPlace()">🔍 بحث</button>
-            </div>
-            <div id="searchResults" class="search-results hidden"></div>
-
-            <!-- معلومات الزبون (تظهر مرة واحدة وتختفي بعد الحفظ) -->
-            <div id="customerInfoFields" class="row-2">
-                <input type="text" id="custName" placeholder="اسمك الكامل">
-                <input type="tel" id="custPhone" placeholder="رقم هاتفك">
-            </div>
-
-            <!-- خانة السعر والملاحظة -->
-            <div class="row-2">
-                <input type="number" id="offeredPrice" placeholder="السعر المقترح">
-                <input type="text" id="custNote" placeholder="ملاحظة للكابتن (اختياري)">
-            </div>
-
-            <div id="distanceEstimate" style="font-size: 12px; color: var(--muted); margin-bottom: 10px; font-weight: 600;">
-                المسافة التقديرية: -- كم
-            </div>
-
-            <button id="submitRideBtn" class="main-btn" onclick="submitRide()">🚀 اطلب الآن</button>
+        <div class="input-group">
+            <label>الاسم الكامل</label>
+            <input type="text" id="regCustName" placeholder="اكتب اسمك هنا..." oninput="validateOnboarding()">
         </div>
 
-        <!-- شاشة انتظار العروض والبحث عن كابتن -->
-        <div id="waitingPanel" class="card hidden">
-            <h3 style="margin-top:0; color: #b45309; font-size: 16px;">⏳ جاري البحث عن كابتن قريب...</h3>
-            <p style="font-size: 13px; color: var(--muted);">طلبك ظاهر الآن للكباتن القريبين. ستظهر عروض الأسعار هنا فوراً:</p>
-            <div id="offersContainer"></div>
-            <button class="danger-btn" onclick="cancelRide()">إلغاء الطلب</button>
+        <div class="input-group">
+            <label>رقم الهاتف</label>
+            <input type="tel" id="regCustPhone" placeholder="07700000000" oninput="validateOnboarding()">
         </div>
 
-        <!-- شاشة الرحلة الجارية بعد قبول الكابتن -->
-        <div id="activeTripPanel" class="card hidden" style="border: 2px solid var(--success);">
-            <h3 style="margin-top:0; color: #047857; font-size: 16px;" id="tripStatusTitle">✅ الكابتن في الطريق إليك</h3>
-            <div id="driverInfoBox" style="font-size: 14px; line-height: 1.7; margin-bottom: 10px;"></div>
-            <a id="callDriverBtn" href="#" style="display:block; text-align:center; background:var(--success); color:#fff; padding:12px; border-radius:10px; text-decoration:none; font-weight:bold;">📞 اتصال بالكابتن</a>
-        </div>
-
-        <!-- شاشة التقييم بعد انتهاء الرحلة -->
-        <div id="ratingPanel" class="card hidden" style="text-align: center;">
-            <h3 style="margin-top:0; color: var(--text);">🎉 الحمد لله على السلامة!</h3>
-            <p style="font-size: 13px; color: var(--muted);">قيّم تجربتك مع الكابتن:</p>
-            <div class="stars" id="starContainer">
-                <span onclick="rateDriver(1)">⭐</span>
-                <span onclick="rateDriver(2)">⭐</span>
-                <span onclick="rateDriver(3)">⭐</span>
-                <span onclick="rateDriver(4)">⭐</span>
-                <span onclick="rateDriver(5)">⭐</span>
-            </div>
-            <button class="main-btn" onclick="resetToHome()">إغلاق والعودة للرئيسية</button>
-        </div>
+        <!-- زر القبول / المتابعة مخفي تماماً حتى يتم إدخال الاسم والرقم -->
+        <button id="confirmOnboardingBtn" class="main-btn hidden" onclick="completeOnboarding()">✅ قبول ومتابعة</button>
     </div>
 </div>
 
-<!-- تبويب 2: المطاعم والمتاجر -->
-<div id="tabStores" class="panel hidden" style="margin-top: 52px;">
-    <div class="card">
-        <h3 style="margin-top:0; color: var(--text);">🍔 المطاعم والمتاجر المتاحة</h3>
-        <div class="row-2" style="margin-bottom: 12px;">
-            <button class="main-btn" style="padding:9px; font-size:13px;" onclick="loadStores('restaurant')">مطاعم</button>
-            <button class="main-btn" style="padding:9px; font-size:13px; background:#e2e8f0; color:#0f172a; box-shadow:none;" onclick="loadStores('store')">متاجر وأسواق</button>
-        </div>
-        <div id="storesList">
-            <p style="color: var(--muted); font-size: 13px;">جاري تحميل القائمة...</p>
+<!-- ========================================================= -->
+<!-- الواجهة الثانية: التطبيق الرئيسي للطلب والخريطة           -->
+<!-- ========================================================= -->
+<div id="mainAppScreen" class="hidden">
+    <div class="top-bar">
+        <h1>🚖 تكسي أوبر جيلوكا</h1>
+        <button class="edit-profile-btn" onclick="editCustomerProfile()">✏️ تعديل بياناتي</button>
+    </div>
+
+    <!-- تبويب 1: طلب رحلة والخريطة -->
+    <div id="tabRide">
+        <div id="map"></div>
+        <div class="map-hint" id="mapInstruction">📍 اسحب الدبوس الأخضر للانطلاق والأحمر للوجهة، أو ابحث بالاسم</div>
+
+        <div class="panel">
+            <!-- نموذج إنشاء طلب جديد (بدون حقول الاسم والرقم) -->
+            <div id="bookingForm" class="card">
+                <div class="vehicle-selector">
+                    <div class="v-btn active" onclick="selectVehicle('taxi', this)">🚕 تاكسي</div>
+                    <div class="v-btn" onclick="selectVehicle('bike', this)">🏍️ دراجة توصيل</div>
+                </div>
+
+                <div class="row-2" style="margin-bottom: 10px;">
+                    <button type="button" onclick="setMode('pickup')" style="padding:8px; border-radius:8px; border:1px solid var(--success); background:#ecfdf5; color:#047857; font-size:12px; font-weight:bold; cursor:pointer;">📍 تحديد الانطلاق</button>
+                    <button type="button" onclick="setMode('dropoff')" style="padding:8px; border-radius:8px; border:1px solid var(--danger); background:#fef2f2; color:#b91c1c; font-size:12px; font-weight:bold; cursor:pointer;">🏁 تحديد الوجهة</button>
+                </div>
+
+                <!-- حقل الوجهة مع البحث الذكي -->
+                <div class="search-box">
+                    <input type="text" id="dropoffAddress" placeholder="ابحث عن موقع الوجهة (مثال: مول الحارث)..." onkeyup="if(event.key==='Enter') searchPlace()">
+                    <button type="button" class="search-btn" onclick="searchPlace()">🔍 بحث</button>
+                </div>
+                <div id="searchResults" class="search-results hidden"></div>
+
+                <!-- خانة السعر والملاحظة -->
+                <div class="row-2">
+                    <input type="number" id="offeredPrice" placeholder="السعر المقترح" style="font-size:14px; padding:11px;">
+                    <input type="text" id="custNote" placeholder="ملاحظة للكابتن (اختياري)" style="font-size:14px; padding:11px;">
+                </div>
+
+                <div id="distanceEstimate" style="font-size: 12px; color: var(--muted); margin-bottom: 10px; font-weight: 600;">
+                    المسافة التقديرية: -- كم
+                </div>
+
+                <button id="submitRideBtn" class="main-btn" onclick="submitRide()">🚀 اطلب الآن</button>
+            </div>
+
+            <!-- شاشة انتظار العروض والبحث عن كابتن -->
+            <div id="waitingPanel" class="card hidden">
+                <h3 style="margin-top:0; color: #b45309; font-size: 16px;">⏳ جاري البحث عن كابتن قريب...</h3>
+                <p style="font-size: 13px; color: var(--muted);">طلبك ظاهر الآن للكباتن القريبين. ستظهر عروض الأسعار هنا فوراً:</p>
+                <div id="offersContainer"></div>
+                <button class="danger-btn" onclick="cancelRide()">إلغاء الطلب</button>
+            </div>
+
+            <!-- شاشة الرحلة الجارية بعد قبول الكابتن -->
+            <div id="activeTripPanel" class="card hidden" style="border: 2px solid var(--success);">
+                <h3 style="margin-top:0; color: #047857; font-size: 16px;" id="tripStatusTitle">✅ الكابتن في الطريق إليك</h3>
+                <div id="driverInfoBox" style="font-size: 14px; line-height: 1.7; margin-bottom: 10px;"></div>
+                <a id="callDriverBtn" href="#" style="display:block; text-align:center; background:var(--success); color:#fff; padding:12px; border-radius:10px; text-decoration:none; font-weight:bold;">📞 اتصال بالكابتن</a>
+            </div>
+
+            <!-- شاشة التقييم بعد انتهاء الرحلة -->
+            <div id="ratingPanel" class="card hidden" style="text-align: center;">
+                <h3 style="margin-top:0; color: var(--text);">🎉 الحمد لله على السلامة!</h3>
+                <p style="font-size: 13px; color: var(--muted);">قيّم تجربتك مع الكابتن:</p>
+                <div class="stars" id="starContainer">
+                    <span onclick="rateDriver(1)">⭐</span>
+                    <span onclick="rateDriver(2)">⭐</span>
+                    <span onclick="rateDriver(3)">⭐</span>
+                    <span onclick="rateDriver(4)">⭐</span>
+                    <span onclick="rateDriver(5)">⭐</span>
+                </div>
+                <button class="main-btn" onclick="resetToHome()">إغلاق والعودة للرئيسية</button>
+            </div>
         </div>
     </div>
-</div>
 
-<!-- شريط التنقل السفلي -->
-<div class="bottom-nav">
-    <button class="nav-item active" id="navRideBtn" onclick="switchMainTab('ride')">🚖 طلب توصيل</button>
-    <button class="nav-item" id="navStoreBtn" onclick="switchMainTab('stores')">🛍️ المطاعم والمتاجر</button>
+    <!-- تبويب 2: المطاعم والمتاجر -->
+    <div id="tabStores" class="panel hidden" style="margin-top: 52px;">
+        <div class="card">
+            <h3 style="margin-top:0; color: var(--text);">🍔 المطاعم والمتاجر المتاحة</h3>
+            <div class="row-2" style="margin-bottom: 12px;">
+                <button class="main-btn" style="padding:9px; font-size:13px;" onclick="loadStores('restaurant')">مطاعم</button>
+                <button class="main-btn" style="padding:9px; font-size:13px; background:#e2e8f0; color:#0f172a; box-shadow:none;" onclick="loadStores('store')">متاجر وأسواق</button>
+            </div>
+            <div id="storesList">
+                <p style="color: var(--muted); font-size: 13px;">جاري تحميل القائمة...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- شريط التنقل السفلي -->
+    <div class="bottom-nav">
+        <button class="nav-item active" id="navRideBtn" onclick="switchMainTab('ride')">🚖 طلب توصيل</button>
+        <button class="nav-item" id="navStoreBtn" onclick="switchMainTab('stores')">🛍️ المطاعم والمتاجر</button>
+    </div>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://telegram.org/js/telegram-web-app.js" async></script>
 <script>
     const API_BASE = "https://jalal1.pythonanywhere.com";
 
-    let map, pickupMarker, dropoffMarker, driverMarker;
+    let map = null, pickupMarker = null, dropoffMarker = null, driverMarker = null;
     let driverMarkersLayer = null;
     let clickMode = 'dropoff';
     let selectedVehicle = 'taxi';
     let activeRideId = localStorage.getItem("giloka_active_ride") || null;
     let statusInterval = null;
+    let lastOfferCount = 0;
+    let lastRideStatus = "";
 
     let pickupCoords = { lat: 36.3489, lng: 43.1577 };
     let dropoffCoords = { lat: 36.3550, lng: 43.1650 };
@@ -253,42 +310,110 @@
         });
     }
 
-    // تشغيل فوري عند تحميل الصفحة دون أي تأخير
+    // طلب صلاحيات الموقع والإشعارات للأندرويد والآيفون
+    async function requestAppPermissions() {
+        // 1. طلب صلاحية الإشعارات
+        if ("Notification" in window && Notification.permission === "default") {
+            try {
+                await Notification.requestPermission();
+            } catch (e) {}
+        }
+
+        // 2. طلب صلاحية الموقع الجغرافي (GPS)
+        if ("geolocation" in navigator) {
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    pickupCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+                    dropoffCoords = { lat: pos.coords.latitude + 0.005, lng: pos.coords.longitude + 0.005 };
+                    if (map && pickupMarker && dropoffMarker) {
+                        pickupMarker.setLatLng([pickupCoords.lat, pickupCoords.lng]);
+                        dropoffMarker.setLatLng([dropoffCoords.lat, dropoffCoords.lng]);
+                        map.setView([pickupCoords.lat, pickupCoords.lng], 15);
+                        updateEstimate();
+                    }
+                },
+                (err) => {},
+                { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
+            );
+        }
+    }
+
+    // إرسال إشعار محلي على شاشة الهاتف عند وصول عرض أو كابتن
+    function sendLocalNotification(title, body) {
+        if ("Notification" in window && Notification.permission === "granted") {
+            try {
+                new Notification(title, { body: body });
+            } catch (e) {}
+        }
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
-        loadSavedCustomerInfo();
-        initMap();
+        // طلب الصلاحيات فور فتح التطبيق لأول مرة
+        requestAppPermissions();
+
+        const savedName = localStorage.getItem("giloka_cust_name") || "";
+        const savedPhone = localStorage.getItem("giloka_cust_phone") || "";
+
+        if (!savedName || !savedPhone) {
+            // أول دخول: عرض شاشة الاسم والرقم فقط
+            document.getElementById("onboardingScreen").classList.remove("hidden");
+        } else {
+            // مسجل مسبقاً: فتح واجهة الطلب مباشرة
+            openMainApp();
+        }
+    });
+
+    // إظهار زر القبول فقط بعد كتابة الاسم ورقم الهاتف
+    function validateOnboarding() {
+        const name = document.getElementById("regCustName").value.trim();
+        const phone = document.getElementById("regCustPhone").value.trim();
+        const btn = document.getElementById("confirmOnboardingBtn");
+
+        if (name.length >= 2 && phone.length >= 7) {
+            btn.classList.remove("hidden");
+        } else {
+            btn.classList.add("hidden");
+        }
+    }
+
+    function completeOnboarding() {
+        const name = document.getElementById("regCustName").value.trim();
+        const phone = document.getElementById("regCustPhone").value.trim();
+        if (!name || !phone) return;
+
+        localStorage.setItem("giloka_cust_name", name);
+        localStorage.setItem("giloka_cust_phone", phone);
+
+        document.getElementById("onboardingScreen").classList.add("hidden");
+        openMainApp();
+    }
+
+    function editCustomerProfile() {
+        document.getElementById("regCustName").value = localStorage.getItem("giloka_cust_name") || "";
+        document.getElementById("regCustPhone").value = localStorage.getItem("giloka_cust_phone") || "";
+        validateOnboarding();
+        document.getElementById("mainAppScreen").classList.add("hidden");
+        document.getElementById("onboardingScreen").classList.remove("hidden");
+    }
+
+    function openMainApp() {
+        document.getElementById("mainAppScreen").classList.remove("hidden");
+
+        if (!map) {
+            initMap();
+        } else {
+            setTimeout(() => map.invalidateSize(), 150);
+        }
+
+        // إعادة طلب الموقع لتحديث الخريطة بدقة
+        requestAppPermissions();
 
         if (activeRideId) {
             resumeRideTracking(activeRideId);
         }
 
-        // تأجيل جلب السائقين وتحديد GPS 300ms لضمان فتح الواجهة في نفس اللحظة
-        setTimeout(() => {
-            if (window.Telegram && window.Telegram.WebApp) {
-                window.Telegram.WebApp.expand();
-                const user = window.Telegram.WebApp.initDataUnsafe?.user;
-                if (user && user.first_name && !document.getElementById("custName").value) {
-                    document.getElementById("custName").value = user.first_name;
-                }
-            }
-            fetchOnlineDrivers();
-            setInterval(fetchOnlineDrivers, 10000);
-        }, 300);
-    });
-
-    function loadSavedCustomerInfo() {
-        const savedName = localStorage.getItem("giloka_cust_name") || "";
-        const savedPhone = localStorage.getItem("giloka_cust_phone") || "";
-        if (savedName && savedPhone) {
-            document.getElementById("custName").value = savedName;
-            document.getElementById("custPhone").value = savedPhone;
-            toggleCustomerInfo(false);
-        }
-    }
-
-    function toggleCustomerInfo(show) {
-        document.getElementById("customerInfoFields").classList.toggle("hidden", !show);
-        document.getElementById("editProfileBtn").classList.toggle("hidden", show);
+        fetchOnlineDrivers();
+        setInterval(fetchOnlineDrivers, 10000);
     }
 
     function initMap() {
@@ -331,16 +456,6 @@
             updateEstimate();
         });
 
-        if (navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(pos => {
-                pickupCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-                dropoffCoords = { lat: pos.coords.latitude + 0.005, lng: pos.coords.longitude + 0.005 };
-                pickupMarker.setLatLng([pickupCoords.lat, pickupCoords.lng]);
-                dropoffMarker.setLatLng([dropoffCoords.lat, dropoffCoords.lng]);
-                map.setView([pickupCoords.lat, pickupCoords.lng], 15);
-                updateEstimate();
-            }, () => {}, { timeout: 5000 });
-        }
         updateEstimate();
     }
 
@@ -357,7 +472,6 @@
         el.classList.add('active');
     }
 
-    // بحث ذكي عن الأماكن وتحديد الوجهة على الخريطة
     async function searchPlace() {
         const query = document.getElementById("dropoffAddress").value.trim();
         const resultsBox = document.getElementById("searchResults");
@@ -367,7 +481,6 @@
         resultsBox.innerHTML = `<div class="search-item" style="color:var(--muted);">جاري البحث عن "${query}"...</div>`;
 
         try {
-            // البحث في العراق ومصر حول موقع المستخدم أولاً
             const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&countrycodes=iq,eg&accept-language=ar&limit=5`;
             const res = await fetch(url);
             const places = await res.json();
@@ -426,24 +539,19 @@
 
     async function submitRide() {
         const btn = document.getElementById("submitRideBtn");
-        const name = document.getElementById("custName").value.trim();
-        const phone = document.getElementById("custPhone").value.trim();
+        const name = localStorage.getItem("giloka_cust_name") || "زبون";
+        const phone = localStorage.getItem("giloka_cust_phone") || "";
         const address = document.getElementById("dropoffAddress").value.trim() || "الوجهة المحددة على الخريطة";
         const price = Number(document.getElementById("offeredPrice").value);
         const note = document.getElementById("custNote").value.trim();
 
-        if (!name || !phone) {
-            toggleCustomerInfo(true);
-            return alert("يرجى إدخال اسمك ورقم هاتفك ليتواصل معك الكابتن");
+        if (!phone) {
+            editCustomerProfile();
+            return;
         }
         if (!price || price <= 0) {
             return alert("يرجى إدخال السعر المقترح للرحلة");
         }
-
-        // حفظ الاسم ورقم الهاتف وإخفاء حقولهما مستقبلاً
-        localStorage.setItem("giloka_cust_name", name);
-        localStorage.setItem("giloka_cust_phone", phone);
-        toggleCustomerInfo(false);
 
         btn.disabled = true;
         btn.innerText = "⏳ جاري إرسال الطلب...";
@@ -474,6 +582,8 @@
 
             if (data.status === "success") {
                 activeRideId = data.ride_id;
+                lastOfferCount = 0;
+                lastRideStatus = "pending";
                 localStorage.setItem("giloka_active_ride", activeRideId);
                 resumeRideTracking(activeRideId);
             } else {
@@ -503,10 +613,17 @@
 
             if (data.status === "pending") {
                 const container = document.getElementById("offersContainer");
-                if (!data.offers || data.offers.length === 0) {
+                const offers = data.offers || [];
+
+                if (offers.length > lastOfferCount) {
+                    sendLocalNotification("🚖 عرض سعر جديد!", `كابتن قدم عرضاً جديداً بقيمة ${offers[0].offer_price}`);
+                    lastOfferCount = offers.length;
+                }
+
+                if (offers.length === 0) {
                     container.innerHTML = `<p style="font-size:12px; color:#b45309; font-weight:600;">بانتظار استجابة الكباتن القريبين...</p>`;
                 } else {
-                    container.innerHTML = data.offers.map(o => `
+                    container.innerHTML = offers.map(o => `
                         <div class="offer-card">
                             <div>
                                 <strong>🚖 ${o.driver_name}</strong> (${o.driver_rating} ⭐)<br>
@@ -517,6 +634,15 @@
                     `).join("");
                 }
             } else if (data.status === "accepted" || data.status === "arrived") {
+                if (lastRideStatus !== data.status) {
+                    if (data.status === "accepted") {
+                        sendLocalNotification("✅ تم قبول رحلتك!", "الكابتن في الطريق إليك الآن.");
+                    } else if (data.status === "arrived") {
+                        sendLocalNotification("📍 الكابتن وصل!", "الكابتن ينتظرك في نقطة الانطلاق.");
+                    }
+                    lastRideStatus = data.status;
+                }
+
                 document.getElementById("waitingPanel").classList.add("hidden");
                 document.getElementById("activeTripPanel").classList.remove("hidden");
                 document.getElementById("tripStatusTitle").innerText = data.status === "arrived"
