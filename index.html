@@ -24,53 +24,33 @@
             margin: 0; padding: 0; background: var(--bg); color: var(--text);
             overflow-x: hidden;
         }
-
-        /* ================= شاشة التسجيل عند أول دخول ================= */
         .onboarding-screen {
-            min-height: 100vh;
-            background: #ffffff;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 24px;
+            min-height: 100vh; background: #ffffff; display: flex;
+            flex-direction: column; justify-content: center; padding: 24px;
         }
-        .onboarding-box {
-            max-width: 400px;
-            width: 100%;
-            margin: 0 auto;
-            text-align: center;
-        }
+        .onboarding-box { max-width: 400px; width: 100%; margin: 0 auto; text-align: center; }
         .logo-circle {
-            width: 82px; height: 82px;
-            background: #fffbeb;
-            border: 2px solid var(--primary);
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 40px;
-            margin: 0 auto 16px auto;
+            width: 82px; height: 82px; background: #fffbeb; border: 2px solid var(--primary);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 40px; margin: 0 auto 16px auto;
         }
         .onboarding-box h2 { margin: 0 0 8px 0; font-size: 22px; font-weight: 800; color: var(--text); }
         .onboarding-box p { margin: 0 0 24px 0; font-size: 14px; color: var(--muted); }
         .input-group { text-align: right; margin-bottom: 14px; }
         .input-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
-
-        /* ================= الواجهة الرئيسية ================= */
         #mainAppScreen { padding-bottom: 68px; }
         .top-bar {
             position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-            background: #ffffff; padding: 12px 16px;
-            display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 1px solid var(--border);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            background: #ffffff; padding: 12px 16px; display: flex;
+            justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.04);
         }
         .top-bar h1 { margin: 0; font-size: 17px; color: var(--text); font-weight: 800; }
         .edit-profile-btn {
             background: #f1f5f9; color: var(--muted); border: 1px solid var(--border);
             padding: 5px 10px; border-radius: 16px; font-size: 11px; font-weight: bold; cursor: pointer;
         }
-        #map {
-            width: 100%; height: 43vh; margin-top: 49px; z-index: 1; background: #e2e8f0;
-        }
+        #map { width: 100%; height: 43vh; margin-top: 49px; z-index: 1; background: #e2e8f0; }
         .map-hint {
             background: #fffbeb; text-align: center; font-size: 12px; color: #b45309;
             padding: 6px; border-bottom: 1px solid #fde68a; font-weight: 600;
@@ -78,24 +58,18 @@
         .panel { padding: 12px; }
         .card {
             background: var(--card); border-radius: 16px; padding: 14px;
-            margin-bottom: 12px; border: 1px solid var(--border);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            margin-bottom: 12px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.03);
         }
-        .vehicle-selector {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;
-        }
+        .vehicle-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
         .v-btn {
             background: #f8fafc; border: 2px solid var(--border); color: var(--text);
             padding: 11px 8px; border-radius: 12px; text-align: center; cursor: pointer;
             font-size: 14px; font-weight: 600; transition: 0.15s;
         }
-        .v-btn.active {
-            border-color: var(--primary); background: #fffbeb; color: #b45309; font-weight: 800;
-        }
+        .v-btn.active { border-color: var(--primary); background: #fffbeb; color: #b45309; font-weight: 800; }
         input {
             width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid #cbd5e1;
-            background: #ffffff; color: var(--text); font-size: 15px; margin-bottom: 10px;
-            outline: none;
+            background: #ffffff; color: var(--text); font-size: 15px; margin-bottom: 10px; outline: none;
         }
         input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15); }
         .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -107,13 +81,9 @@
         }
         .search-results {
             background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px;
-            margin-bottom: 10px; max-height: 150px; overflow-y: auto;
-            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+            margin-bottom: 10px; max-height: 150px; overflow-y: auto; box-shadow: 0 6px 16px rgba(0,0,0,0.08);
         }
-        .search-item {
-            padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-size: 13px;
-            cursor: pointer; color: var(--text);
-        }
+        .search-item { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-size: 13px; cursor: pointer; color: var(--text); }
         .search-item:last-child { border-bottom: none; }
         button.main-btn {
             width: 100%; padding: 14px; border: none; border-radius: 12px;
@@ -123,13 +93,11 @@
         button.main-btn:disabled { opacity: 0.6; cursor: not-allowed; }
         button.danger-btn {
             width: 100%; padding: 12px; border: none; border-radius: 12px;
-            background: var(--danger); color: #fff; font-size: 14px; font-weight: bold;
-            cursor: pointer; margin-top: 8px;
+            background: var(--danger); color: #fff; font-size: 14px; font-weight: bold; cursor: pointer; margin-top: 8px;
         }
         button.success-btn {
             width: 100%; padding: 10px; border: none; border-radius: 10px;
-            background: var(--success); color: #fff; font-size: 14px; font-weight: bold;
-            cursor: pointer;
+            background: var(--success); color: #fff; font-size: 14px; font-weight: bold; cursor: pointer;
         }
         .offer-card {
             background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
@@ -138,95 +106,68 @@
         .stars { display: flex; justify-content: center; gap: 10px; margin: 12px 0; font-size: 30px; cursor: pointer; }
         .bottom-nav {
             position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff;
-            display: flex; border-top: 1px solid var(--border); z-index: 1000;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.03);
+            display: flex; border-top: 1px solid var(--border); z-index: 1000; box-shadow: 0 -2px 10px rgba(0,0,0,0.03);
         }
-        .nav-item {
-            flex: 1; padding: 13px; background: none; border: none; color: var(--muted);
-            font-size: 14px; cursor: pointer; font-weight: 600;
-        }
+        .nav-item { flex: 1; padding: 13px; background: none; border: none; color: var(--muted); font-size: 14px; cursor: pointer; font-weight: 600; }
         .nav-item.active { color: #b45309; border-top: 3px solid var(--primary); font-weight: 800; }
-        .rest-card {
-            background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
-            padding: 12px; margin-bottom: 10px;
-        }
+        .rest-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
         .hidden { display: none !important; }
     </style>
 </head>
 <body>
 
-<!-- ========================================================= -->
-<!-- الواجهة الأولى: شاشة التسجيل (الاسم ورقم الهاتف فقط)       -->
-<!-- ========================================================= -->
 <div id="onboardingScreen" class="onboarding-screen hidden">
     <div class="onboarding-box">
         <div class="logo-circle">🚖</div>
         <h2>أهلاً بك في تكسي جيلوكا</h2>
         <p>أدخل اسمك ورقم هاتفك للمتابعة وطلب رحلتك</p>
-
         <div class="input-group">
             <label>الاسم الكامل</label>
             <input type="text" id="regCustName" placeholder="اكتب اسمك هنا..." oninput="validateOnboarding()">
         </div>
-
         <div class="input-group">
             <label>رقم الهاتف</label>
             <input type="tel" id="regCustPhone" placeholder="07700000000" oninput="validateOnboarding()">
         </div>
-
-        <!-- زر القبول / المتابعة مخفي تماماً حتى يتم إدخال الاسم والرقم -->
         <button id="confirmOnboardingBtn" class="main-btn hidden" onclick="completeOnboarding()">✅ قبول ومتابعة</button>
     </div>
 </div>
 
-<!-- ========================================================= -->
-<!-- الواجهة الثانية: التطبيق الرئيسي للطلب والخريطة           -->
-<!-- ========================================================= -->
 <div id="mainAppScreen" class="hidden">
     <div class="top-bar">
         <h1>🚖 تكسي أوبر جيلوكا</h1>
         <button class="edit-profile-btn" onclick="editCustomerProfile()">✏️ تعديل بياناتي</button>
     </div>
 
-    <!-- تبويب 1: طلب رحلة والخريطة -->
     <div id="tabRide">
         <div id="map"></div>
         <div class="map-hint" id="mapInstruction">📍 اسحب الدبوس الأخضر للانطلاق والأحمر للوجهة، أو ابحث بالاسم</div>
 
         <div class="panel">
-            <!-- نموذج إنشاء طلب جديد (بدون حقول الاسم والرقم) -->
             <div id="bookingForm" class="card">
                 <div class="vehicle-selector">
                     <div class="v-btn active" onclick="selectVehicle('taxi', this)">🚕 تاكسي</div>
                     <div class="v-btn" onclick="selectVehicle('bike', this)">🏍️ دراجة توصيل</div>
                 </div>
-
                 <div class="row-2" style="margin-bottom: 10px;">
                     <button type="button" onclick="setMode('pickup')" style="padding:8px; border-radius:8px; border:1px solid var(--success); background:#ecfdf5; color:#047857; font-size:12px; font-weight:bold; cursor:pointer;">📍 تحديد الانطلاق</button>
                     <button type="button" onclick="setMode('dropoff')" style="padding:8px; border-radius:8px; border:1px solid var(--danger); background:#fef2f2; color:#b91c1c; font-size:12px; font-weight:bold; cursor:pointer;">🏁 تحديد الوجهة</button>
                 </div>
-
-                <!-- حقل الوجهة مع البحث الذكي -->
                 <div class="search-box">
                     <input type="text" id="dropoffAddress" placeholder="ابحث عن موقع الوجهة (مثال: مول الحارث)..." onkeyup="if(event.key==='Enter') searchPlace()">
                     <button type="button" class="search-btn" onclick="searchPlace()">🔍 بحث</button>
                 </div>
                 <div id="searchResults" class="search-results hidden"></div>
-
-                <!-- خانة السعر والملاحظة -->
                 <div class="row-2">
                     <input type="number" id="offeredPrice" placeholder="السعر المقترح" style="font-size:14px; padding:11px;">
                     <input type="text" id="custNote" placeholder="ملاحظة للكابتن (اختياري)" style="font-size:14px; padding:11px;">
                 </div>
-
                 <div id="distanceEstimate" style="font-size: 12px; color: var(--muted); margin-bottom: 10px; font-weight: 600;">
                     المسافة التقديرية: -- كم
                 </div>
-
                 <button id="submitRideBtn" class="main-btn" onclick="submitRide()">🚀 اطلب الآن</button>
             </div>
 
-            <!-- شاشة انتظار العروض والبحث عن كابتن -->
             <div id="waitingPanel" class="card hidden">
                 <h3 style="margin-top:0; color: #b45309; font-size: 16px;">⏳ جاري البحث عن كابتن قريب...</h3>
                 <p style="font-size: 13px; color: var(--muted);">طلبك ظاهر الآن للكباتن القريبين. ستظهر عروض الأسعار هنا فوراً:</p>
@@ -234,14 +175,12 @@
                 <button class="danger-btn" onclick="cancelRide()">إلغاء الطلب</button>
             </div>
 
-            <!-- شاشة الرحلة الجارية بعد قبول الكابتن -->
             <div id="activeTripPanel" class="card hidden" style="border: 2px solid var(--success);">
                 <h3 style="margin-top:0; color: #047857; font-size: 16px;" id="tripStatusTitle">✅ الكابتن في الطريق إليك</h3>
                 <div id="driverInfoBox" style="font-size: 14px; line-height: 1.7; margin-bottom: 10px;"></div>
                 <a id="callDriverBtn" href="#" style="display:block; text-align:center; background:var(--success); color:#fff; padding:12px; border-radius:10px; text-decoration:none; font-weight:bold;">📞 اتصال بالكابتن</a>
             </div>
 
-            <!-- شاشة التقييم بعد انتهاء الرحلة -->
             <div id="ratingPanel" class="card hidden" style="text-align: center;">
                 <h3 style="margin-top:0; color: var(--text);">🎉 الحمد لله على السلامة!</h3>
                 <p style="font-size: 13px; color: var(--muted);">قيّم تجربتك مع الكابتن:</p>
@@ -257,7 +196,6 @@
         </div>
     </div>
 
-    <!-- تبويب 2: المطاعم والمتاجر -->
     <div id="tabStores" class="panel hidden" style="margin-top: 52px;">
         <div class="card">
             <h3 style="margin-top:0; color: var(--text);">🍔 المطاعم والمتاجر المتاحة</h3>
@@ -265,13 +203,10 @@
                 <button class="main-btn" style="padding:9px; font-size:13px;" onclick="loadStores('restaurant')">مطاعم</button>
                 <button class="main-btn" style="padding:9px; font-size:13px; background:#e2e8f0; color:#0f172a; box-shadow:none;" onclick="loadStores('store')">متاجر وأسواق</button>
             </div>
-            <div id="storesList">
-                <p style="color: var(--muted); font-size: 13px;">جاري تحميل القائمة...</p>
-            </div>
+            <div id="storesList"><p style="color: var(--muted); font-size: 13px;">جاري تحميل القائمة...</p></div>
         </div>
     </div>
 
-    <!-- شريط التنقل السفلي -->
     <div class="bottom-nav">
         <button class="nav-item active" id="navRideBtn" onclick="switchMainTab('ride')">🚖 طلب توصيل</button>
         <button class="nav-item" id="navStoreBtn" onclick="switchMainTab('stores')">🛍️ المطاعم والمتاجر</button>
@@ -281,25 +216,15 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
     const API_BASE = "https://jalal1.pythonanywhere.com";
-
-    let map = null, pickupMarker = null, dropoffMarker = null, driverMarker = null;
-    let driverMarkersLayer = null;
-    let clickMode = 'dropoff';
-    let selectedVehicle = 'taxi';
+    let map = null, pickupMarker = null, dropoffMarker = null, driverMarker = null, driverMarkersLayer = null;
+    let clickMode = 'dropoff', selectedVehicle = 'taxi';
     let activeRideId = localStorage.getItem("giloka_active_ride") || null;
-    let statusInterval = null;
-    let lastOfferCount = 0;
-    let lastRideStatus = "";
+    let statusInterval = null, lastOfferCount = 0, lastRideStatus = "";
+    let pickupCoords = { lat: 36.3489, lng: 43.1577 }, dropoffCoords = { lat: 36.3550, lng: 43.1650 };
 
-    let pickupCoords = { lat: 36.3489, lng: 43.1577 };
-    let dropoffCoords = { lat: 36.3550, lng: 43.1650 };
-
-    // دبابيس SVG احترافية (أخضر للانطلاق وأحمر للوجهة)
     function createPinIcon(color, label) {
         return L.divIcon({
-            className: '',
-            iconSize: [34, 44],
-            iconAnchor: [17, 44],
+            className: '', iconSize: [34, 44], iconAnchor: [17, 44],
             html: `<div style="position:relative; width:34px; height:44px; text-align:center;">
                 <svg viewBox="0 0 24 32" width="34" height="44" style="filter: drop-shadow(0 3px 4px rgba(0,0,0,0.35));">
                     <path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 20 12 20s12-11 12-20c0-6.6-5.4-12-12-12z" fill="${color}" stroke="#ffffff" stroke-width="2"/>
@@ -310,80 +235,50 @@
         });
     }
 
-    // طلب صلاحيات الموقع والإشعارات للأندرويد والآيفون
     async function requestAppPermissions() {
-        // 1. طلب صلاحية الإشعارات
         if ("Notification" in window && Notification.permission === "default") {
-            try {
-                await Notification.requestPermission();
-            } catch (e) {}
+            try { await Notification.requestPermission(); } catch (e) {}
         }
-
-        // 2. طلب صلاحية الموقع الجغرافي (GPS)
         if ("geolocation" in navigator) {
-            navigator.geolocation.getCurrentPosition(
-                (pos) => {
-                    pickupCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-                    dropoffCoords = { lat: pos.coords.latitude + 0.005, lng: pos.coords.longitude + 0.005 };
-                    if (map && pickupMarker && dropoffMarker) {
-                        pickupMarker.setLatLng([pickupCoords.lat, pickupCoords.lng]);
-                        dropoffMarker.setLatLng([dropoffCoords.lat, dropoffCoords.lng]);
-                        map.setView([pickupCoords.lat, pickupCoords.lng], 15);
-                        updateEstimate();
-                    }
-                },
-                (err) => {},
-                { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
-            );
+            navigator.geolocation.getCurrentPosition((pos) => {
+                pickupCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+                dropoffCoords = { lat: pos.coords.latitude + 0.005, lng: pos.coords.longitude + 0.005 };
+                if (map && pickupMarker && dropoffMarker) {
+                    pickupMarker.setLatLng([pickupCoords.lat, pickupCoords.lng]);
+                    dropoffMarker.setLatLng([dropoffCoords.lat, dropoffCoords.lng]);
+                    map.setView([pickupCoords.lat, pickupCoords.lng], 15);
+                    updateEstimate();
+                }
+            }, () => {}, { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 });
         }
     }
 
-    // إرسال إشعار محلي على شاشة الهاتف عند وصول عرض أو كابتن
     function sendLocalNotification(title, body) {
         if ("Notification" in window && Notification.permission === "granted") {
-            try {
-                new Notification(title, { body: body });
-            } catch (e) {}
+            try { new Notification(title, { body }); } catch (e) {}
         }
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-        // طلب الصلاحيات فور فتح التطبيق لأول مرة
         requestAppPermissions();
-
         const savedName = localStorage.getItem("giloka_cust_name") || "";
         const savedPhone = localStorage.getItem("giloka_cust_phone") || "";
-
-        if (!savedName || !savedPhone) {
-            // أول دخول: عرض شاشة الاسم والرقم فقط
-            document.getElementById("onboardingScreen").classList.remove("hidden");
-        } else {
-            // مسجل مسبقاً: فتح واجهة الطلب مباشرة
-            openMainApp();
-        }
+        if (!savedName || !savedPhone) document.getElementById("onboardingScreen").classList.remove("hidden");
+        else openMainApp();
     });
 
-    // إظهار زر القبول فقط بعد كتابة الاسم ورقم الهاتف
     function validateOnboarding() {
         const name = document.getElementById("regCustName").value.trim();
         const phone = document.getElementById("regCustPhone").value.trim();
-        const btn = document.getElementById("confirmOnboardingBtn");
-
-        if (name.length >= 2 && phone.length >= 7) {
-            btn.classList.remove("hidden");
-        } else {
-            btn.classList.add("hidden");
-        }
+        document.getElementById("confirmOnboardingBtn").classList.toggle("hidden", !(name.length >= 2 && phone.length >= 7));
     }
 
     function completeOnboarding() {
         const name = document.getElementById("regCustName").value.trim();
         const phone = document.getElementById("regCustPhone").value.trim();
         if (!name || !phone) return;
-
         localStorage.setItem("giloka_cust_name", name);
         localStorage.setItem("giloka_cust_phone", phone);
-
         document.getElementById("onboardingScreen").classList.add("hidden");
         openMainApp();
     }
@@ -398,29 +293,234 @@
 
     function openMainApp() {
         document.getElementById("mainAppScreen").classList.remove("hidden");
-
-        if (!map) {
-            initMap();
-        } else {
-            setTimeout(() => map.invalidateSize(), 150);
-        }
-
-        // إعادة طلب الموقع لتحديث الخريطة بدقة
+        if (!map) initMap();
+        else setTimeout(() => map.invalidateSize(), 150);
         requestAppPermissions();
-
-        if (activeRideId) {
-            resumeRideTracking(activeRideId);
-        }
-
+        if (activeRideId) resumeRideTracking(activeRideId);
         fetchOnlineDrivers();
         setInterval(fetchOnlineDrivers, 10000);
     }
 
     function initMap() {
         map = L.map('map', { zoomControl: false }).setView([pickupCoords.lat, pickupCoords.lng], 14);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '© OSM'
-        }).addTo(map);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OSM' }).addTo(map);
         driverMarkersLayer = L.layerGroup().addTo(map);
+        pickupMarker = L.marker([pickupCoords.lat, pickupCoords.lng], { draggable: true, icon: createPinIcon('#10b981', 'انطلاق') }).addTo(map);
+        dropoffMarker = L.marker([dropoffCoords.lat, dropoffCoords.lng], { draggable: true, icon: createPinIcon('#ef4444', 'وجهة') }).addTo(map);
+        pickupMarker.on('dragend', () => { pickupCoords = pickupMarker.getLatLng(); updateEstimate(); });
+        dropoffMarker.on('dragend', () => { dropoffCoords = dropoffMarker.getLatLng(); updateEstimate(); });
+        map.on('click', (e) => {
+            if (clickMode === 'pickup') { pickupCoords = e.latlng; pickupMarker.setLatLng(e.latlng); }
+            else { dropoffCoords = e.latlng; dropoffMarker.setLatLng(e.latlng); }
+            updateEstimate();
+        });
+        updateEstimate();
+    }
 
-        pickupMarker = L.marker([pickupCoords.lat, pic
+    function setMode(mode) {
+        clickMode = mode;
+        document.getElementById("mapInstruction").innerText = mode === 'pickup'
+            ? "🟢 اضغط على الخريطة أو اسحب الدبوس الأخضر لموقعك"
+            : "🔴 اضغط على الخريطة أو اسحب الدبوس الأحمر لوجهتك";
+    }
+
+    function selectVehicle(type, el) {
+        selectedVehicle = type;
+        document.querySelectorAll('.v-btn').forEach(b => b.classList.remove('active'));
+        el.classList.add('active');
+    }
+
+    async function searchPlace() {
+        const query = document.getElementById("dropoffAddress").value.trim();
+        const resultsBox = document.getElementById("searchResults");
+        if (!query) return alert("اكتب اسم المكان أو المنطقة أولاً");
+        resultsBox.classList.remove("hidden");
+        resultsBox.innerHTML = `<div class="search-item" style="color:var(--muted);">جاري البحث عن "${query}"...</div>`;
+        try {
+            const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&countrycodes=iq,eg&accept-language=ar&limit=5`;
+            const places = await (await fetch(url)).json();
+            if (!places || !places.length) {
+                resultsBox.innerHTML = `<div class="search-item" style="color:var(--danger);">لم يتم العثور على اسم مطابق، حرّك الدبوس الأحمر يدوياً.</div>`;
+                return;
+            }
+            resultsBox.innerHTML = places.map(p => {
+                const shortName = p.display_name.split(',').slice(0, 3).join(' - ');
+                return `<div class="search-item" onclick="selectSearchedPlace(${p.lat}, ${p.lon}, '${shortName.replace(/'/g, "")}')">📍 ${shortName}</div>`;
+            }).join("");
+        } catch (e) {
+            resultsBox.innerHTML = `<div class="search-item" style="color:var(--danger);">تعذر البحث حالياً، حرّك الدبوس الأحمر على الخريطة.</div>`;
+        }
+    }
+
+    function selectSearchedPlace(lat, lon, name) {
+        dropoffCoords = { lat: parseFloat(lat), lng: parseFloat(lon) };
+        dropoffMarker.setLatLng([dropoffCoords.lat, dropoffCoords.lng]);
+        map.setView([dropoffCoords.lat, dropoffCoords.lng], 16);
+        document.getElementById("dropoffAddress").value = name;
+        document.getElementById("searchResults").classList.add("hidden");
+        updateEstimate();
+    }
+
+    function updateEstimate() {
+        const R = 6371;
+        const dLat = (dropoffCoords.lat - pickupCoords.lat) * Math.PI / 180;
+        const dLon = (dropoffCoords.lng - pickupCoords.lng) * Math.PI / 180;
+        const a = Math.sin(dLat/2)**2 + Math.cos(pickupCoords.lat*Math.PI/180)*Math.cos(dropoffCoords.lat*Math.PI/180)*Math.sin(dLon/2)**2;
+        const dist = (R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a))).toFixed(1);
+        const suggested = Math.max(2000, Math.round((dist * 750) / 500) * 500);
+        document.getElementById("distanceEstimate").innerText = `المسافة التقديرية: ${dist} كم | السعر المقترح: ${suggested}`;
+        if (!document.getElementById("offeredPrice").value) document.getElementById("offeredPrice").value = suggested;
+    }
+
+    async function fetchOnlineDrivers() {
+        try {
+            const drivers = await (await fetch(`${API_BASE}/get_drivers`)).json();
+            if (!driverMarkersLayer) return;
+            driverMarkersLayer.clearLayers();
+            drivers.forEach(d => {
+                const iconEmoji = d.vehicle_type === 'bike' ? '🏍️' : '🚕';
+                const icon = L.divIcon({ html: `<div style="font-size:22px;">${iconEmoji}</div>`, className: '' });
+                L.marker([d.lat, d.lng], { icon }).bindPopup(`<b>${d.name}</b><br>التقييم: ${d.rating} ⭐`).addTo(driverMarkersLayer);
+            });
+        } catch (e) {}
+    }
+
+    async function submitRide() {
+        const btn = document.getElementById("submitRideBtn");
+        const name = localStorage.getItem("giloka_cust_name") || "زبون";
+        const phone = localStorage.getItem("giloka_cust_phone") || "";
+        const address = document.getElementById("dropoffAddress").value.trim() || "الوجهة المحددة على الخريطة";
+        const price = Number(document.getElementById("offeredPrice").value);
+        const note = document.getElementById("custNote").value.trim();
+        if (!phone) return editCustomerProfile();
+        if (!price || price <= 0) return alert("يرجى إدخال السعر المقترح للرحلة");
+
+        btn.disabled = true;
+        btn.innerText = "⏳ جاري إرسال الطلب...";
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+        try {
+            const res = await fetch(`${API_BASE}/api/create_ride`, {
+                method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal,
+                body: JSON.stringify({
+                    customer_name: name, customer_phone: phone, vehicle_type: selectedVehicle,
+                    pickup_lat: pickupCoords.lat, pickup_lng: pickupCoords.lng,
+                    dropoff_lat: dropoffCoords.lat, dropoff_lng: dropoffCoords.lng,
+                    dropoff_address: address, customer_note: note, offered_price: price
+                })
+            });
+            clearTimeout(timeoutId);
+            const data = await res.json();
+            if (data.status === "success") {
+                activeRideId = data.ride_id; lastOfferCount = 0; lastRideStatus = "pending";
+                localStorage.setItem("giloka_active_ride", activeRideId);
+                resumeRideTracking(activeRideId);
+            } else alert(data.message || "حدث خطأ أثناء إرسال الطلب");
+        } catch (err) {
+            alert("تعذر الوصول للسيرفر حالياً، تأكد من اتصال الإنترنت وحاول مرة أخرى.");
+        } finally {
+            btn.disabled = false; btn.innerText = "🚀 اطلب الآن";
+        }
+    }
+
+    function resumeRideTracking(rideId) {
+        document.getElementById("bookingForm").classList.add("hidden");
+        document.getElementById("waitingPanel").classList.remove("hidden");
+        if (statusInterval) clearInterval(statusInterval);
+        checkRideStatus(rideId);
+        statusInterval = setInterval(() => checkRideStatus(rideId), 4000);
+    }
+
+    async function checkRideStatus(rideId) {
+        try {
+            const data = await (await fetch(`${API_BASE}/api/ride_status?ride_id=${rideId}`)).json();
+            if (data.status === "pending") {
+                const container = document.getElementById("offersContainer");
+                const offers = data.offers || [];
+                if (offers.length > lastOfferCount) {
+                    sendLocalNotification("🚖 عرض سعر جديد!", `كابتن قدم عرضاً جديداً بقيمة ${offers[0].offer_price}`);
+                    lastOfferCount = offers.length;
+                }
+                container.innerHTML = !offers.length
+                    ? `<p style="font-size:12px; color:#b45309; font-weight:600;">بانتظار استجابة الكباتن القريبين...</p>`
+                    : offers.map(o => `<div class="offer-card"><div><strong>🚖 ${o.driver_name}</strong> (${o.driver_rating} ⭐)<br><span style="color:#047857; font-weight:bold;">العرض: ${o.offer_price}</span></div><button class="success-btn" style="width:auto; padding:8px 14px;" onclick="acceptOffer(${o.offer_id})">قبول</button></div>`).join("");
+            } else if (data.status === "accepted" || data.status === "arrived") {
+                if (lastRideStatus !== data.status) {
+                    sendLocalNotification(data.status === "accepted" ? "✅ تم قبول رحلتك!" : "📍 الكابتن وصل!", data.status === "accepted" ? "الكابتن في الطريق إليك الآن." : "الكابتن ينتظرك في نقطة الانطلاق.");
+                    lastRideStatus = data.status;
+                }
+                document.getElementById("waitingPanel").classList.add("hidden");
+                document.getElementById("activeTripPanel").classList.remove("hidden");
+                document.getElementById("tripStatusTitle").innerText = data.status === "arrived" ? "📍 الكابتن وصل إلى موقعك!" : "🚖 الكابتن في الطريق إليك";
+                if (data.driver) {
+                    document.getElementById("driverInfoBox").innerHTML = `<strong>الكابتن:</strong> ${data.driver.name} (${data.driver.rating} ⭐)<br><strong>الأجرة المتفق عليها:</strong> <span style="color:#047857; font-weight:bold;">${data.final_price}</span>`;
+                    document.getElementById("callDriverBtn").href = `tel:${data.driver.phone}`;
+                    if (data.driver.lat && data.driver.lng) {
+                        const carIcon = L.divIcon({ html: '<div style="font-size:28px;">🚘</div>', className: '' });
+                        if (!driverMarker) driverMarker = L.marker([data.driver.lat, data.driver.lng], { icon: carIcon }).addTo(map);
+                        else driverMarker.setLatLng([data.driver.lat, data.driver.lng]);
+                    }
+                }
+            } else if (data.status === "completed") {
+                clearInterval(statusInterval);
+                document.getElementById("activeTripPanel").classList.add("hidden");
+                document.getElementById("ratingPanel").classList.remove("hidden");
+            } else if (data.status === "cancelled") resetToHome();
+        } catch (e) {}
+    }
+
+    async function acceptOffer(offerId) {
+        await fetch(`${API_BASE}/api/customer_action_ride`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "accept_offer", ride_id: activeRideId, offer_id: offerId }) });
+        checkRideStatus(activeRideId);
+    }
+
+    async function cancelRide() {
+        if (!confirm("هل تريد إلغاء الطلب؟")) return;
+        await fetch(`${API_BASE}/api/customer_action_ride`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "cancel", ride_id: activeRideId }) });
+        resetToHome();
+    }
+
+    async function rateDriver(stars) {
+        await fetch(`${API_BASE}/api/customer_action_ride`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "rate", ride_id: activeRideId, stars }) });
+        alert("شكراً لتقييمك!");
+        resetToHome();
+    }
+
+    function resetToHome() {
+        clearInterval(statusInterval); localStorage.removeItem("giloka_active_ride"); activeRideId = null;
+        if (driverMarker) { map.removeLayer(driverMarker); driverMarker = null; }
+        document.getElementById("waitingPanel").classList.add("hidden");
+        document.getElementById("activeTripPanel").classList.add("hidden");
+        document.getElementById("ratingPanel").classList.add("hidden");
+        document.getElementById("bookingForm").classList.remove("hidden");
+    }
+
+    function switchMainTab(tab) {
+        document.getElementById("tabRide").classList.toggle("hidden", tab !== "ride");
+        document.getElementById("tabStores").classList.toggle("hidden", tab !== "stores");
+        document.getElementById("navRideBtn").classList.toggle("active", tab === "ride");
+        document.getElementById("navStoreBtn").classList.toggle("active", tab === "stores");
+        if (tab === "ride") setTimeout(() => map.invalidateSize(), 150);
+        else loadStores('restaurant');
+    }
+
+    async function loadStores(category) {
+        const list = document.getElementById("storesList");
+        list.innerHTML = `<p style="color:var(--muted); font-size:13px;">جاري التحميل...</p>`;
+        try {
+            const items = await (await fetch(`${API_BASE}/api/restaurants?category=${category}`)).json();
+            if (!items || !items.length) { list.innerHTML = `<p style="color:var(--muted); font-size:13px;">لا توجد عناصر مضافة في هذا القسم حالياً.</p>`; return; }
+            list.innerHTML = items.map(item => `<div class="rest-card"><div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:var(--text); font-size:15px;">${item.name}</strong><span style="font-size:12px; color:var(--muted);">${item.governorate}</span></div><div style="margin-top:8px; display:flex; gap:8px;">${item.phone ? `<a href="tel:${item.phone}" style="flex:1; text-align:center; background:#e2e8f0; color:#0f172a; padding:8px; border-radius:8px; text-decoration:none; font-size:12px; font-weight:bold;">📞 اتصال</a>` : ''}<button onclick="orderFromStore('${item.name}', ${item.lat}, ${item.lng})" style="flex:2; background:var(--primary); color:#000; border:none; padding:8px; border-radius:8px; font-weight:bold; font-size:12px; cursor:pointer;">🛵 اطلب توصيل من هنا</button></div></div>`).join("");
+        } catch (e) { list.innerHTML = `<p style="color:var(--danger); font-size:13px;">تعذر تحميل القائمة.</p>`; }
+    }
+
+    function orderFromStore(storeName, lat, lng) {
+        switchMainTab('ride');
+        if (lat && lng) { pickupCoords = { lat, lng }; pickupMarker.setLatLng([lat, lng]); map.setView([lat, lng], 15); }
+        document.getElementById("custNote").value = `طلب توصيل من: ${storeName}`;
+        updateEstimate();
+    }
+</script>
+</body>
+</html>
