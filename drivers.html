@@ -1,492 +1,419 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>بوابة الكباتن - تكسي جيلوكا</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <style>
-        :root {
-            --primary: #f59e0b;
-            --primary-dark: #d97706;
-            --bg: #0f172a;
-            --card: #1e293b;
-            --text: #f8fafc;
-            --muted: #94a3b8;
-            --success: #10b981;
-            --danger: #ef4444;
-        }
-        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-        body {
-            margin: 0; padding: 16px; background: var(--bg); color: var(--text);
-            padding-bottom: 80px;
-        }
-        .header {
-            display: flex; align-items: center; justify-content: space-between;
-            background: var(--card); padding: 14px 16px; border-radius: 16px;
-            margin-bottom: 16px; border: 1px solid #334155;
-        }
-        .header h1 { margin: 0; font-size: 18px; color: var(--primary); }
-        .badge {
-            padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold;
-            background: rgba(16, 185, 129, 0.2); color: var(--success);
-        }
-        .badge.blocked { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
-        .card {
-            background: var(--card); border-radius: 16px; padding: 16px;
-            margin-bottom: 16px; border: 1px solid #334155;
-        }
-        .card h3 { margin: 0 0 12px 0; font-size: 16px; color: var(--primary); }
-        label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-        input, select {
-            width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #334155;
-            background: #0f172a; color: var(--text); font-size: 15px; margin-bottom: 12px;
-        }
-        button {
-            width: 100%; padding: 13px; border: none; border-radius: 12px;
-            font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s;
-        }
-        .btn-primary { background: var(--primary); color: #000; }
-        .btn-primary:active { background: var(--primary-dark); }
-        .btn-success { background: var(--success); color: #fff; }
-        .btn-danger { background: var(--danger); color: #fff; }
-        .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
-        .stats-grid {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center;
-        }
-        .stat-box {
-            background: #0f172a; padding: 10px; border-radius: 12px; border: 1px solid #334155;
-        }
-        .stat-box .val { font-size: 16px; font-weight: bold; color: var(--primary); }
-        .stat-box .lbl { font-size: 11px; color: var(--muted); margin-top: 4px; }
-        .ride-item {
-            background: #0f172a; border: 1px solid #334155; border-radius: 14px;
-            padding: 14px; margin-bottom: 12px;
-        }
-        .ride-header { display: flex; justify-content: space-between; margin-bottom: 8px; }
-        .price-tag { color: var(--success); font-weight: bold; font-size: 16px; }
-        .ride-meta { font-size: 13px; color: var(--muted); margin-bottom: 10px; line-height: 1.6; }
-        .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .offer-row { display: flex; gap: 8px; margin-top: 8px; }
-        .offer-row input { margin-bottom: 0; flex: 1; }
-        .offer-row button { width: auto; padding: 0 16px; }
-        .log-item {
-            display: flex; justify-content: space-between; font-size: 12px;
-            padding: 8px 0; border-bottom: 1px solid #334155;
-        }
-        .hidden { display: none !important; }
-        .tabs {
-            position: fixed; bottom: 0; left: 0; right: 0; background: var(--card);
-            display: flex; border-top: 1px solid #334155; z-index: 100;
-        }
-        .tab-btn {
-            flex: 1; padding: 14px; background: none; color: var(--muted);
-            border-radius: 0; font-size: 14px;
-        }
-        .tab-btn.active { color: var(--primary); border-top: 2px solid var(--primary); }
-        .alert-box {
-            background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger);
-            color: #fca5a5; padding: 12px; border-radius: 12px; font-size: 13px;
-            margin-bottom: 14px; line-height: 1.5;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>بوابة الكابتن - جيلوكا</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+      --border: #e2e8f0; --accent: #84cc16; --orange: #f97316; --green: #16a34a; --danger: #dc2626;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 72px; }
+    .hidden { display: none !important; }
+    .topbar { position: sticky; top: 0; z-index: 900; background: #fff; border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #f1f5f9; }
+    .map-wrap { position: relative; height: 52vh; background: #e2e8f0; }
+    #map { width: 100%; height: 100%; }
+    .power-btn {
+      position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 800;
+      width: 86px; height: 86px; border-radius: 50%; border: 4px solid #fff; color: #fff;
+      font-weight: 900; font-size: 14px; cursor: pointer; box-shadow: 0 10px 24px rgba(0,0,0,.22);
+      background: var(--orange);
+    }
+    .power-btn.online { background: var(--green); }
+    .panel { padding: 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
+    .btn { width: 100%; border: none; border-radius: 12px; padding: 12px; font-weight: 800; cursor: pointer; font-size: 14px; }
+    .btn-accept { background: var(--accent); color: #0f172a; }
+    .btn-primary { background: #0f172a; color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip { flex: 1; min-width: 86px; border: 1px solid var(--border); background: #f8fafc; border-radius: 10px; padding: 10px 6px; text-align: center; font-weight: 800; cursor: pointer; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.55); z-index: 1200; display: flex; align-items: flex-end; }
+    .sheet { width: 100%; max-height: 88vh; overflow-y: auto; background: #fff; border-radius: 22px 22px 0 0; padding: 18px; }
+    .avatar { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); background: #f1f5f9; }
+    .progress-bar { height: 8px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-top: 6px; }
+    .progress-fill { height: 100%; background: var(--green); }
+    .chat-box { max-height: 190px; overflow-y: auto; border: 1px solid var(--border); border-radius: 12px; padding: 10px; background: #f8fafc; margin-bottom: 8px; }
+    .msg { padding: 7px 10px; border-radius: 10px; margin-bottom: 6px; font-size: 13px; max-width: 82%; }
+    .msg.driver { background: #dcfce7; margin-right: auto; }
+    .msg.customer { background: #e2e8f0; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; background: #fff; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); }
+    .nav-btn { border: none; background: none; padding: 10px 4px; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; }
+    .nav-btn.active { color: #0f172a; border-top: 3px solid var(--green); }
+    input, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; }
+  </style>
 </head>
 <body>
-
-<div class="header">
+  <div class="topbar">
     <div>
-        <h1 id="headerTitle">🚖 بوابة الكباتن</h1>
-        <small id="headerSub" style="color: var(--muted);">نظام تكسي جيلوكا</small>
+      <strong id="hdrName">الكابتن</strong>
+      <span class="badge" id="hdrCommission">العمولة: 8%</span>
     </div>
-    <span id="statusBadge" class="badge hidden">متصل</span>
-</div>
+    <span class="badge" id="hdrRating">★ 5.0 (0)</span>
+  </div>
 
-<!-- شاشة تسجيل الدخول / التسجيل الجديد -->
-<div id="authSection" class="card">
-    <h3>🔑 دخول الكابتن / تسجيل جديد</h3>
-    <label>معرف التتبع (Traccar ID)</label>
-    <input type="text" id="traccarIdInput" placeholder="أدخل رقم التتبع الخاص بك (مثال: 101)">
-    <button class="btn-primary" onclick="checkDriver()">دخول / تحقق من الحساب</button>
-
-    <div id="registerFields" class="hidden" style="margin-top: 16px; border-top: 1px solid #334155; padding-top: 16px;">
-        <p style="font-size: 13px; color: var(--primary); margin-top: 0;">أكمل بياناتك لإنشاء ملف كابتن جديد:</p>
-        <label>الاسم الكامل</label>
-        <input type="text" id="regName" placeholder="الاسم الثلاثي أو اللقب">
-
-        <label>رقم الهاتف (مرتبط بزين كاش / فودافون كاش للشحن التلقائي)</label>
-        <input type="tel" id="regPhone" placeholder="07700000000">
-
-        <label>المحافظة</label>
-        <select id="regGov">
-            <option value="نينوى">نينوى (الموصل)</option>
-            <option value="بغداد">بغداد</option>
-            <option value="أربيل">أربيل</option>
-            <option value="البصرة">البصرة</option>
-            <option value="الأنبار">الأنبار</option>
-            <option value="كركوك">كركوك</option>
-            <option value="القاهرة">القاهرة</option>
-        </select>
-
-        <label>العملة</label>
-        <select id="regCurrency">
-            <option value="IQD">دينار عراقي (IQD)</option>
-            <option value="EGP">جنيه مصري (EGP)</option>
-        </select>
-
-        <label>نوع المركبة</label>
-        <select id="regVehicle">
-            <option value="taxi">سيارة تاكسي / خصوصي</option>
-            <option value="tuk">ستوتة / توك توك</option>
-            <option value="bike">دراجة نارية (توصيل طلبات)</option>
-        </select>
-
-        <label>رابط الصورة الشخصية (اختياري)</label>
-        <input type="url" id="regPhoto" placeholder="https://...">
-
-        <button class="btn-success" onclick="registerDriver()">حفظ وتفعيل الحساب</button>
+  <!-- شاشة تسجيل دخول الكابتن -->
+  <div id="authView" class="panel">
+    <div class="card">
+      <h3>دخول الكابتن</h3>
+      <input id="inpId" placeholder="معرّف Traccar ID" />
+      <input id="inpName" placeholder="الاسم الكامل" />
+      <input id="inpPhone" placeholder="رقم الهاتف" />
+      <select id="inpCurrency">
+        <option value="IQD">دينار عراقي (IQD)</option>
+        <option value="EGP">جنيه مصري (EGP)</option>
+      </select>
+      <button class="btn btn-primary" onclick="registerDriver()">حفظ والدخول</button>
     </div>
-</div>
+  </div>
 
-<!-- لوحة تحكم الكابتن الرئيسية -->
-<div id="dashboardSection" class="hidden">
-
-    <!-- تنبيه الرصيد السالب -->
-    <div id="blockedAlert" class="alert-box hidden">
-        ⚠️ <strong>تم إيقاف استقبال الطلبات مؤقتاً!</strong><br>
-        رصيدك وصل إلى الحد الأدنى المسموح به. يرجى تحويل مبلغ شحن إلى محفظة الإدارة من رقمك المسجل وسيتم شحن رصيدك تلقائياً خلال ثوانٍ.
+  <!-- تبويب الخريطة -->
+  <div id="tabMap" class="hidden">
+    <div class="map-wrap">
+      <div id="map"></div>
+      <button id="powerBtn" class="power-btn" onclick="toggleOnline()">مغلق</button>
     </div>
-
-    <!-- تبويب 1: الطلبات والرحلة النشطة -->
-    <div id="tabRides">
-        <!-- قسم الرحلة النشطة الحالية -->
-        <div id="activeRideCard" class="card hidden" style="border-color: var(--success);">
-            <h3>🟢 رحلتك النشطة الآن</h3>
-            <div id="activeRideDetails" class="ride-meta"></div>
-            <div class="action-row" style="margin-bottom: 8px;">
-                <button class="btn-outline" onclick="openGoogleMaps('pickup')">📍 موقع الزبون</button>
-                <button class="btn-outline" onclick="openGoogleMaps('dropoff')">🏁 موقع الوجهة</button>
-            </div>
-            <button id="btnArrived" class="btn-primary" style="margin-bottom: 8px;" onclick="driverAction('arrived')">وصلت إلى موقع الزبون</button>
-            <button id="btnComplete" class="btn-success" onclick="driverAction('complete')">✅ إتمام الرحلة واستلام الأجرة</button>
+    <div class="panel">
+      <div id="activeTripCard" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong id="tripPhaseTitle">الملاحة إلى نقطة البدء</strong>
+          <span class="badge" id="tripPriceTag"></span>
         </div>
-
-        <!-- قائمة الطلبات القريبة -->
-        <div class="card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                <h3 style="margin: 0;">📡 الطلبات القريبة (ضمن 15 كم)</h3>
-                <button class="btn-outline" style="width: auto; padding: 6px 12px; font-size: 12px;" onclick="fetchNearbyRides()">تحديث</button>
-            </div>
-            <div id="ridesList">
-                <p style="text-align: center; color: var(--muted); font-size: 13px;">جاري البحث عن طلبات قريبة...</p>
-            </div>
+        <p id="tripAddresses" style="font-size:13px; color:var(--muted); margin:8px 0;"></p>
+        <div class="row" style="margin-bottom:10px;">
+          <button id="btnArrived" class="btn btn-primary" style="flex:1" onclick="markArrived()">وصلت لنقطة البدء</button>
+          <button class="btn btn-accept" style="flex:1" onclick="completeTrip()">إتمام الرحلة</button>
         </div>
-    </div>
-
-    <!-- تبويب 2: المحفظة والملف الشخصي -->
-    <div id="tabWallet" class="hidden">
-        <div class="card">
-            <h3>💳 ملخص الحساب والمحفظة</h3>
-            <div class="stats-grid">
-                <div class="stat-box">
-                    <div class="val" id="statBalance">0</div>
-                    <div class="lbl">الرصيد الحالي</div>
-                </div>
-                <div class="stat-box">
-                    <div class="val" id="statTrips">0</div>
-                    <div class="lbl">الرحلات المكتملة</div>
-                </div>
-                <div class="stat-box">
-                    <div class="val" id="statRating">5.0 ⭐</div>
-                    <div class="lbl">التقييم</div>
-                </div>
-            </div>
-            <p style="font-size: 12px; color: var(--muted); margin-top: 12px; margin-bottom: 0;">
-                💡 نسبة استقطاع النظام: <strong>5%</strong> تُخصم تلقائياً عند إتمام كل رحلة. الحد الأقصى للرصيد السالب: <span id="statLimit">-3000</span>.
-            </p>
+        <div class="chat-box" id="chatBox"></div>
+        <div class="row">
+          <input id="chatInput" placeholder="راسل الزبون..." style="flex:1; margin:0;" />
+          <button class="btn btn-primary" style="width:auto; padding:0 16px;" onclick="sendChat()">إرسال</button>
         </div>
+      </div>
+    </div>
+  </div>
 
-        <div class="card">
-            <h3>📜 آخر حركات المحفظة</h3>
-            <div id="walletLogsList"></div>
+  <!-- تبويب الطلبات (مرتبة من الأقرب للأبعد) -->
+  <div id="tabOrders" class="panel hidden">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="margin:0;">الطلبات النشطة (الأقرب أولاً)</h3>
+        <button class="badge" onclick="pollData()">تحديث</button>
+      </div>
+      <div id="ordersList" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- تبويب المحفظة والمهام الأسبوعية -->
+  <div id="tabWallet" class="panel hidden">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-size:12px; color:var(--muted);">الرصيد المتوفر</div>
+          <div id="walletBalance" style="font-size:24px; font-weight:900;">0</div>
         </div>
-
-        <button class="btn-danger" onclick="logoutDriver()">تسجيل الخروج</button>
+        <button class="btn btn-accept" style="width:auto; padding:10px 16px;" onclick="alert('أرسل الحوالة عبر SMS التلقائي أو راجع الإدارة')">تعبئة الرصيد</button>
+      </div>
     </div>
-
-    <!-- شريط التنقل السفلي -->
-    <div class="tabs">
-        <button class="tab-btn active" id="navRides" onclick="switchTab('rides')">🚖 الطلبات والرحلات</button>
-        <button class="tab-btn" id="navWallet" onclick="switchTab('wallet')">💳 المحفظة وحسابي</button>
+    <div class="card">
+      <h3 style="margin-top:0;">المهام الأسبوعية لتقليل العمولة</h3>
+      <div id="missionsBox"></div>
     </div>
-</div>
+    <div class="card">
+      <h3 style="margin-top:0;">إحصائيات الرحلات المقبولة</h3>
+      <div class="row" id="statsBox"></div>
+    </div>
+  </div>
 
-<script>
-    const API_BASE = "https://jalal1.pythonanywhere.com";
+  <!-- تبويب الملف الشخصي -->
+  <div id="tabProfile" class="panel hidden">
+    <div class="card" style="display:flex; gap:12px; align-items:center;">
+      <img id="profilePhoto" class="avatar" src="" alt="صورة الكابتن" />
+      <div style="flex:1;">
+        <strong id="profileName" style="font-size:17px;"></strong>
+        <div id="profileRating" style="color:var(--muted); font-size:13px;"></div>
+        <label class="badge" style="display:inline-block; margin-top:6px; cursor:pointer;">
+          تغيير الصورة من الاستديو
+          <input type="file" accept="image/*" class="hidden" onchange="pickPhoto(event)" />
+        </label>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">سجل الرحلات وتاريخها</h3>
+      <div id="historyBox"></div>
+    </div>
+  </div>
 
-    let currentTrackerId = localStorage.getItem("giloka_tracker_id") || "";
-    let driverProfile = null;
-    let currentActiveRide = null;
-    let pollInterval = null;
+  <!-- نافذة قبول الطلب / اقتراح الأجرة -->
+  <div id="offerModal" class="modal-backdrop hidden">
+    <div class="sheet">
+      <h3 style="margin-top:0;">تفاصيل الطلب</h3>
+      <div id="modalDetails" style="font-size:14px; line-height:1.7; margin-bottom:12px;"></div>
+      <button id="btnDirectAccept" class="btn btn-accept" style="margin-bottom:10px;"></button>
+      <div style="font-size:13px; font-weight:700; margin-bottom:6px;">اقترح أجرتك</div>
+      <div class="row" id="counterChips" style="margin-bottom:10px;"></div>
+      <button class="btn" style="background:#f1f5f9;" onclick="closeModal()">إغلاق</button>
+    </div>
+  </div>
 
-    if (window.Telegram && window.Telegram.WebApp) {
-        window.Telegram.WebApp.expand();
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-t="tabMap" onclick="switchTab('tabMap', this)">الخريطة</button>
+    <button class="nav-btn" data-t="tabOrders" onclick="switchTab('tabOrders', this)">الطلبات</button>
+    <button class="nav-btn" data-t="tabWallet" onclick="switchTab('tabWallet', this)">المحفظة</button>
+    <button class="nav-btn" data-t="tabProfile" onclick="switchTab('tabProfile', this)">الملف</button>
+  </nav>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const API = "https://jalal1.pythonanywhere.com";
+    let driverId = localStorage.getItem("driver_id") || "";
+    let isOnline = false, map, routeLine, activeRide = null, pendingModalRide = null, pollTimer = null;
+    let driverLat = 36.3489, driverLng = 43.1577, lastNotifiedRideId = null;
+
+    function distKm(a,b,c,d){
+      const R=6371, p=(c-a)*Math.PI/180, q=(d-b)*Math.PI/180;
+      const x=Math.sin(p/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(q/2)**2;
+      return (R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))).toFixed(1);
     }
 
-    window.onload = () => {
-        if (currentTrackerId) {
-            document.getElementById("traccarIdInput").value = currentTrackerId;
-            loadDriverProfile(currentTrackerId);
-        }
-    };
-
-    async function checkDriver() {
-        const tid = document.getElementById("traccarIdInput").value.trim();
-        if (!tid) return alert("يرجى إدخال معرف التتبع أولاً");
-        await loadDriverProfile(tid);
+    function initMap(){
+      if (map) return;
+      map = L.map("map").setView([driverLat, driverLng], 14);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+      if (navigator.geolocation) {
+        navigator.geolocation.watchPosition(pos => {
+          driverLat = pos.coords.latitude; driverLng = pos.coords.longitude;
+          map.setView([driverLat, driverLng]);
+          if (isOnline) fetch(`${API}/api/location?id=${encodeURIComponent(driverId)}&lat=${driverLat}&lon=${driverLng}`).catch(()=>{});
+        }, ()=>{}, { enableHighAccuracy: true });
+      }
     }
 
-    async function loadDriverProfile(tid) {
-        try {
-            const res = await fetch(`${API_BASE}/api/driver_profile?tracker_id=${encodeURIComponent(tid)}`);
-            const data = await res.json();
-
-            if (!data.registered) {
-                document.getElementById("registerFields").classList.remove("hidden");
-                return;
-            }
-
-            currentTrackerId = tid;
-            localStorage.setItem("giloka_tracker_id", tid);
-            driverProfile = data;
-
-            document.getElementById("authSection").classList.add("hidden");
-            document.getElementById("dashboardSection").classList.remove("hidden");
-            document.getElementById("statusBadge").classList.remove("hidden");
-
-            renderProfile();
-            fetchNearbyRides();
-
-            if (pollInterval) clearInterval(pollInterval);
-            pollInterval = setInterval(() => {
-                fetchNearbyRides();
-                refreshProfileQuietly();
-            }, 5000);
-
-        } catch (err) {
-            alert("تعذر الاتصال بالسيرفر، تأكد من رابط API_BASE وتشغيل السيرفر.");
-        }
+    async function requestPermissions(){
+      if ("Notification" in window && Notification.permission === "default") {
+        try { await Notification.requestPermission(); } catch(_){}
+      }
     }
 
-    async function refreshProfileQuietly() {
-        try {
-            const res = await fetch(`${API_BASE}/api/driver_profile?tracker_id=${encodeURIComponent(currentTrackerId)}`);
-            const data = await res.json();
-            if (data.registered) {
-                driverProfile = data;
-                renderProfile();
-            }
-        } catch (e) {}
+    function notifyOutside(title, body){
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification(title, { body });
+      }
     }
 
-    function renderProfile() {
-        document.getElementById("headerTitle").innerText = `🚖 ${driverProfile.name}`;
-        document.getElementById("headerSub").innerText = `ID: ${driverProfile.traccar_id} | ${driverProfile.governorate}`;
-
-        const badge = document.getElementById("statusBadge");
-        const alertBox = document.getElementById("blockedAlert");
-
-        if (driverProfile.blocked_by_balance || driverProfile.is_active === 0) {
-            badge.innerText = "متوقف";
-            badge.classList.add("blocked");
-            alertBox.classList.remove("hidden");
-        } else {
-            badge.innerText = "نشط";
-            badge.classList.remove("blocked");
-            alertBox.classList.add("hidden");
-        }
-
-        document.getElementById("statBalance").innerText = `${driverProfile.balance} ${driverProfile.currency}`;
-        document.getElementById("statTrips").innerText = driverProfile.completed_trips;
-        document.getElementById("statRating").innerText = `${driverProfile.rating} ⭐`;
-        document.getElementById("statLimit").innerText = `${driverProfile.negative_limit} ${driverProfile.currency}`;
-
-        const logsContainer = document.getElementById("walletLogsList");
-        if (!driverProfile.logs || driverProfile.logs.length === 0) {
-            logsContainer.innerHTML = `<p style="color: var(--muted); font-size: 13px;">لا توجد حركات مالية بعد.</p>`;
-        } else {
-            logsContainer.innerHTML = driverProfile.logs.map(l => `
-                <div class="log-item">
-                    <div>
-                        <div>${l.note}</div>
-                        <small style="color: var(--muted);">${l.date}</small>
-                    </div>
-                    <div style="font-weight: bold; color: ${l.amount >= 0 ? 'var(--success)' : 'var(--danger)'};">
-                        ${l.amount >= 0 ? '+' : ''}${l.amount}
-                    </div>
-                </div>
-            `).join("");
-        }
+    async function registerDriver(){
+      driverId = document.getElementById("inpId").value.trim();
+      const body = {
+        traccar_id: driverId,
+        name: document.getElementById("inpName").value.trim(),
+        phone: document.getElementById("inpPhone").value.trim(),
+        currency: document.getElementById("inpCurrency").value,
+        vehicle_type: "taxi"
+      };
+      const r = await fetch(`${API}/api/register_driver_app`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body) });
+      if (r.ok) { localStorage.setItem("driver_id", driverId); bootApp(); }
     }
 
-    async function registerDriver() {
-        const payload = {
-            traccar_id: document.getElementById("traccarIdInput").value.trim(),
-            name: document.getElementById("regName").value.trim(),
-            phone: document.getElementById("regPhone").value.trim(),
-            governorate: document.getElementById("regGov").value,
-            currency: document.getElementById("regCurrency").value,
-            vehicle_type: document.getElementById("regVehicle").value,
-            photo: document.getElementById("regPhoto").value.trim()
-        };
-
-        if (!payload.traccar_id || !payload.name || !payload.phone) {
-            return alert("يرجى ملء الاسم ورقم الهاتف ومعرف التتبع");
-        }
-
-        const res = await fetch(`${API_BASE}/api/register_driver_app`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        if (data.status === "success") {
-            await loadDriverProfile(payload.traccar_id);
-        } else {
-            alert(data.message || "حدث خطأ أثناء التسجيل");
-        }
+    function bootApp(){
+      document.getElementById("authView").classList.add("hidden");
+      document.getElementById("tabMap").classList.remove("hidden");
+      requestPermissions();
+      initMap();
+      pollData();
+      clearInterval(pollTimer);
+      pollTimer = setInterval(pollData, 4000);
     }
 
-    async function fetchNearbyRides() {
-        if (!currentTrackerId) return;
-        try {
-            const res = await fetch(`${API_BASE}/api/nearby_rides?tracker_id=${encodeURIComponent(currentTrackerId)}`);
-            const data = await res.json();
-
-            const activeCard = document.getElementById("activeRideCard");
-            const ridesList = document.getElementById("ridesList");
-
-            if (data.active_ride) {
-                currentActiveRide = data.active_ride;
-                activeCard.classList.remove("hidden");
-                document.getElementById("activeRideDetails").innerHTML = `
-                    <strong>الزبون:</strong> ${data.active_ride.customer_name} (<a href="tel:${data.active_ride.customer_phone}" style="color: var(--primary);">${data.active_ride.customer_phone}</a>)<br>
-                    <strong>الوجهة:</strong> ${data.active_ride.dropoff_address}<br>
-                    <strong>ملاحظة:</strong> ${data.active_ride.customer_note || 'لا يوجد'}<br>
-                    <strong>الأجرة المتفق عليها:</strong> <span class="price-tag">${data.active_ride.final_price} ${driverProfile.currency}</span>
-                `;
-                document.getElementById("btnArrived").classList.toggle("hidden", data.active_ride.status === "arrived");
-                ridesList.innerHTML = `<p style="text-align: center; color: var(--muted); font-size: 13px;">أكمل رحلتك الحالية لاستقبال طلبات جديدة.</p>`;
-                return;
-            } else {
-                currentActiveRide = null;
-                activeCard.classList.add("hidden");
-            }
-
-            if (data.blocked) {
-                ridesList.innerHTML = `<p style="text-align: center; color: var(--danger); font-size: 13px;">حسابك متوقف بسبب الرصيد السالب.</p>`;
-                return;
-            }
-
-            if (!data.rides || data.rides.length === 0) {
-                ridesList.innerHTML = `<p style="text-align: center; color: var(--muted); font-size: 13px;">لا توجد طلبات قريبة في منطقتك حالياً...</p>`;
-                return;
-            }
-
-            ridesList.innerHTML = data.rides.map(r => `
-                <div class="ride-item">
-                    <div class="ride-header">
-                        <strong>👤 ${r.customer_name}</strong>
-                        <span class="price-tag">${r.offered_price} ${driverProfile.currency}</span>
-                    </div>
-                    <div class="ride-meta">
-                        📍 يبعد عنك: <strong>${r.dist_to_pickup} كم</strong> | 🛣️ مسافة الرحلة: <strong>${r.trip_dist} كم</strong><br>
-                        🏁 الوجهة: ${r.dropoff_address}<br>
-                        📝 ملاحظة: ${r.customer_note || 'لا توجد ملاحظات'}
-                    </div>
-                    <button class="btn-success" onclick="acceptRide(${r.id})">✅ قبول فوري بالسعر (${r.offered_price})</button>
-                    <div class="offer-row">
-                        <input type="number" id="offerInput_${r.id}" placeholder="سعر مقترح آخر...">
-                        <button class="btn-primary" onclick="sendOffer(${r.id})">إرسال عرض</button>
-                    </div>
-                </div>
-            `).join("");
-
-        } catch (e) {}
+    function toggleOnline(){
+      isOnline = !isOnline;
+      const btn = document.getElementById("powerBtn");
+      btn.textContent = isOnline ? "متصل" : "مغلق";
+      btn.classList.toggle("online", isOnline);
+      pollData();
     }
 
-    async function acceptRide(rideId) {
-        const res = await fetch(`${API_BASE}/api/driver_action_ride`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "accept", ride_id: rideId, tracker_id: currentTrackerId })
-        });
-        const data = await res.json();
-        if (data.status === "success") {
-            fetchNearbyRides();
-        } else {
-            alert(data.message || "عذراً، تم أخذ الطلب");
-            fetchNearbyRides();
-        }
+    function switchTab(id, el){
+      ["tabMap","tabOrders","tabWallet","tabProfile"].forEach(t => document.getElementById(t).classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (el) el.classList.add("active");
+      if (id === "tabMap" && map) setTimeout(()=>map.invalidateSize(), 120);
+      loadMissionsAndProfile();
     }
 
-    async function sendOffer(rideId) {
-        const val = document.getElementById(`offerInput_${rideId}`).value;
-        if (!val || Number(val) <= 0) return alert("أدخل سعراً صحيحاً");
+    async function pollData(){
+      if (!driverId) return;
+      await loadMissionsAndProfile();
+      if (!isOnline) { document.getElementById("ordersList").innerHTML = "<p>فعّل زر متصل لاستقبال الطلبات.</p>"; return; }
 
-        const res = await fetch(`${API_BASE}/api/driver_action_ride`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                action: "offer",
-                ride_id: rideId,
-                tracker_id: currentTrackerId,
-                offer_price: Number(val)
-            })
-        });
-        const data = await res.json();
-        if (data.status === "success") {
-            alert("تم إرسال عرض السعر للزبون، بانتظار موافقته.");
-        }
+      const res = await fetch(`${API}/api/nearby_rides?tracker_id=${encodeURIComponent(driverId)}`);
+      const data = await res.json();
+      activeRide = data.active_ride || null;
+      renderActiveTrip();
+
+      const rides = (data.rides || []).map(r => ({
+        ...r,
+        dDriver: parseFloat(distKm(driverLat, driverLng, r.pickup_lat, r.pickup_lng)),
+        dTrip: parseFloat(distKm(r.pickup_lat, r.pickup_lng, r.dropoff_lat, r.dropoff_lng))
+      })).sort((a,b) => a.dDriver - b.dDriver);
+
+      if (rides.length && rides[0].id !== lastNotifiedRideId) {
+        lastNotifiedRideId = rides[0].id;
+        notifyOutside("طلب توصيل قريب", `يبعد ${rides[0].dDriver} كم - الأجرة ${rides[0].offered_price}`);
+        openOfferModal(rides[0]);
+      }
+
+      const box = document.getElementById("ordersList");
+      box.innerHTML = rides.length ? rides.map(r => `
+        <div class="card" style="margin-bottom:8px;">
+          <div style="display:flex; justify-content:space-between;">
+            <strong>${r.offered_price}</strong>
+            <span class="badge">إليك: ${r.dDriver} كم | الرحلة: ${r.dTrip} كم</span>
+          </div>
+          <div style="font-size:13px; margin-top:6px;">البدء: ${r.pickup_address || "نقطة الانطلاق"}</div>
+          <div style="font-size:13px; color:var(--muted);">الوصول: ${r.dropoff_address}</div>
+          <div class="row" style="margin-top:10px;">
+            <button class="btn btn-accept" style="flex:2" onclick='openOfferModal(${JSON.stringify(r)})'>القبول مقابل ${r.offered_price}</button>
+            <button class="btn btn-danger" style="flex:1" onclick="declineRide(${r.id})">رفض</button>
+          </div>
+        </div>
+      `).join("") : "<p>لا توجد طلبات قريبة حالياً.</p>";
     }
 
-    async function driverAction(act) {
-        if (!currentActiveRide) return;
-        if (act === "complete" && !confirm("هل تؤكد إنهاء الرحلة واستلام الأجرة؟ سيتم استقطاع 5% عمولة.")) return;
+    function openOfferModal(r){
+      pendingModalRide = r;
+      document.getElementById("modalDetails").innerHTML = `
+        <div><strong>الزبون:</strong> ${r.customer_name}</div>
+        <div><strong>المسافة إليك:</strong> ${r.dDriver} كم</div>
+        <div><strong>مسافة الرحلة:</strong> ${r.dTrip} كم</div>
+        <div><strong>عنوان البدء:</strong> ${r.pickup_address || "نقطة الانطلاق"}</div>
+        <div><strong>عنوان الوصول:</strong> ${r.dropoff_address}</div>
+      `;
+      const dBtn = document.getElementById("btnDirectAccept");
+      dBtn.textContent = `القبول مقابل ${r.offered_price}`;
+      dBtn.onclick = () => acceptRide(r.id);
 
-        const res = await fetch(`${API_BASE}/api/driver_action_ride`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                action: act,
-                ride_id: currentActiveRide.id,
-                tracker_id: currentTrackerId
-            })
-        });
-        const data = await res.json();
-        if (data.status === "success") {
-            fetchNearbyRides();
-            refreshProfileQuietly();
-        }
+      const base = Number(r.offered_price || 0);
+      const chips = [Math.round(base*1.1), Math.round(base*1.2), Math.round(base*1.35)];
+      document.getElementById("counterChips").innerHTML = chips.map(v =>
+        `<div class="chip" onclick="sendCounter(${r.id}, ${v})">${v}</div>`
+      ).join("");
+      document.getElementById("offerModal").classList.remove("hidden");
+    }
+    function closeModal(){ document.getElementById("offerModal").classList.add("hidden"); }
+
+    async function acceptRide(rideId){
+      await fetch(`${API}/api/driver_action_ride`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ action:"accept", ride_id:rideId, tracker_id:driverId }) });
+      closeModal(); pollData();
+    }
+    async function sendCounter(rideId, price){
+      await fetch(`${API}/api/driver_action_ride`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ action:"offer", ride_id:rideId, tracker_id:driverId, offer_price:price }) });
+      closeModal(); alert("تم إرسال عرضك للزبون");
+    }
+    async function declineRide(rideId){
+      await fetch(`${API}/api/driver_decline_ride`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ ride_id:rideId, tracker_id:driverId }) });
+      closeModal(); pollData();
     }
 
-    function openGoogleMaps(target) {
-        if (!currentActiveRide) return;
-        const lat = target === "pickup" ? currentActiveRide.pickup_lat : currentActiveRide.dropoff_lat;
-        const lng = target === "pickup" ? currentActiveRide.pickup_lng : currentActiveRide.dropoff_lng;
-        window.open(`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`, "_blank");
+    function renderActiveTrip(){
+      const card = document.getElementById("activeTripCard");
+      if (!activeRide) { card.classList.add("hidden"); if (routeLine) map.removeLayer(routeLine); return; }
+      card.classList.remove("hidden");
+      const toPickup = activeRide.status !== "arrived";
+      document.getElementById("tripPhaseTitle").textContent = toPickup ? "الملاحة إلى نقطة البدء" : "الملاحة إلى الوجهة";
+      document.getElementById("tripPriceTag").textContent = activeRide.final_price || "";
+      document.getElementById("tripAddresses").textContent = `البدء: ${activeRide.pickup_address || "نقطة الانطلاق"} ← الوصول: ${activeRide.dropoff_address}`;
+      document.getElementById("btnArrived").classList.toggle("hidden", !toPickup);
+
+      const pts = toPickup
+        ? [[driverLat, driverLng], [activeRide.pickup_lat, activeRide.pickup_lng]]
+        : [[activeRide.pickup_lat, activeRide.pickup_lng], [activeRide.dropoff_lat, activeRide.dropoff_lng]];
+      if (routeLine) map.removeLayer(routeLine);
+      routeLine = L.polyline(pts, { color: toPickup ? "#16a34a" : "#0f172a", weight: 5 }).addTo(map);
+      loadChat();
     }
 
-    function switchTab(tab) {
-        document.getElementById("tabRides").classList.toggle("hidden", tab !== "rides");
-        document.getElementById("tabWallet").classList.toggle("hidden", tab !== "wallet");
-        document.getElementById("navRides").classList.toggle("active", tab === "rides");
-        document.getElementById("navWallet").classList.toggle("active", tab === "wallet");
+    async function markArrived(){
+      await fetch(`${API}/api/driver_action_ride`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ action:"arrived", ride_id:activeRide.id, tracker_id:driverId }) });
+      pollData();
+    }
+    async function completeTrip(){
+      await fetch(`${API}/api/driver_action_ride`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ action:"complete", ride_id:activeRide.id, tracker_id:driverId }) });
+      pollData();
     }
 
-    function logoutDriver() {
-        localStorage.removeItem("giloka_tracker_id");
-        location.reload();
+    async function loadChat(){
+      if (!activeRide) return;
+      const res = await fetch(`${API}/api/chat?ride_id=${activeRide.id}`);
+      const d = await res.json();
+      document.getElementById("chatBox").innerHTML = (d.messages || []).map(m =>
+        `<div class="msg ${m.role}">${m.text}</div>`
+      ).join("");
     }
-</script>
+    async function sendChat(){
+      const inp = document.getElementById("chatInput");
+      if (!inp.value.trim() || !activeRide) return;
+      await fetch(`${API}/api/chat`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ ride_id:activeRide.id, sender_role:"driver", message:inp.value.trim() }) });
+      inp.value = ""; loadChat();
+    }
+
+    function pickPhoto(ev){
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        localStorage.setItem("driver_photo_" + driverId, reader.result);
+        document.getElementById("profilePhoto").src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function loadMissionsAndProfile(){
+      const pRes = await fetch(`${API}/api/driver_profile?tracker_id=${encodeURIComponent(driverId)}`);
+      const p = await pRes.json();
+      if (!p.registered) return;
+      const mRes = await fetch(`${API}/api/driver_missions?tracker_id=${encodeURIComponent(driverId)}`);
+      const m = await mRes.json();
+
+      document.getElementById("hdrName").textContent = p.name;
+      document.getElementById("profileName").textContent = p.name;
+      document.getElementById("hdrCommission").textContent = `العمولة: ${m.commission_label}`;
+      document.getElementById("hdrRating").textContent = `★ ${m.rating} (${m.ratings_count})`;
+      document.getElementById("profileRating").textContent = `التقييم: ${m.rating} ★ من ${m.ratings_count} مقيّم`;
+      document.getElementById("walletBalance").textContent = `${p.balance} ${m.currency}`;
+
+      const photo = localStorage.getItem("driver_photo_" + driverId) || p.photo || "";
+      if (photo) document.getElementById("profilePhoto").src = photo;
+
+      document.getElementById("missionsBox").innerHTML = (m.missions || []).map(x => `
+        <div style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
+            <span>اجمع ${x.goal} ${m.currency} يومياً (خصم ${x.reward})</span>
+            <span>${x.done ? "تمت بنجاح ✓" : `تم ${x.days_done}/7 | متبقي ${x.days_left}`}</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${(x.days_done/7)*100}%"></div></div>
+        </div>
+      `).join("");
+
+      document.getElementById("statsBox").innerHTML = `
+        <div class="chip">يومي: ${m.stats.day.trips}</div>
+        <div class="chip">أسبوعي: ${m.stats.week.trips}</div>
+        <div class="chip">شهري: ${m.stats.month.trips}</div>
+      `;
+
+      document.getElementById("historyBox").innerHTML = (m.history || []).map(h => `
+        <div style="padding:8px 0; border-bottom:1px solid var(--border); font-size:13px;">
+          <strong>${h.pickup} ← ${h.dropoff}</strong>
+          <div style="color:var(--muted);">السعر: ${h.price} | التقييم: ${h.rating || "لم يُقيّم"} ★ | ${h.date}</div>
+        </div>
+      `).join("") || "<p>لا توجد رحلات مكتملة بعد.</p>";
+    }
+
+    if (driverId) bootApp();
+  </script>
 </body>
 </html>
